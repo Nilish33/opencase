@@ -184,6 +184,8 @@ npm run build
 
 The output is in `dist/`. It works at a domain root or a repository subpath.
 GitHub Actions checks the project, builds it, and deploys it to Pages.
+For this repository, the expected Pages address is
+<https://nilish33.github.io/opencase/>.
 
 Static runtime bundles contain complete case mechanics. Someone who inspects
 downloaded JSON or JavaScript can find the answers. The projection boundary
