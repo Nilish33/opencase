@@ -64,7 +64,7 @@ export interface CaseBoardLabels {
   readonly removeConnection: (from: string, to: string) => string
 }
 
-const LABELS_BASE = {
+const LABELS_BASE: Readonly<Record<'tr' | 'en', CaseBoardLabels>> = {
   tr: {
     appName: 'Vaka Panosu', eyebrow: 'Çalışma alanı', description: 'Kişileri ve görsel kanıtları kendi bağlantılarınla düzenle.',
     instructions: 'Kartları sürükle. Kırmızı ip çekmek için iki raptiyeye sırayla tıkla.', people: 'Kişi', evidence: 'Görsel',
