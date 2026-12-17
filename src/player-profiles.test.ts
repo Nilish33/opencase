@@ -44,6 +44,14 @@ function errorCode(operation: () => unknown): string | undefined {
 }
 
 describe('local player profiles', () => {
+  it('accepts and persists Russian as a preferred profile language', () => {
+    const store = createPlayerProfileStore({ storage: memoryStorage(), defaultLocale: 'ru' })
+    expect(store.getSnapshot().profiles[0]?.preferredLocale).toBe('ru')
+
+    const profile = store.createProfile({ displayName: 'Следователь', preferredLocale: 'ru' })
+    expect(profile.preferredLocale).toBe('ru')
+  })
+
   it('creates and persists the schema-tagged primary profile under the opencase key', () => {
     const storage = memoryStorage()
     const store = createPlayerProfileStore({ storage })
