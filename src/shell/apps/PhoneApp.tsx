@@ -109,7 +109,7 @@ export interface PhoneLabels {
   readonly returnHome: string
 }
 
-const LABELS_BASE = {
+const LABELS_BASE: Readonly<Record<'tr' | 'en', PhoneLabels>> = {
   tr: {
     title: 'Dedektif iPhone', eyebrow: 'Saha hattı', contacts: 'Kişiler', recentCalls: 'Son Aramalar', call: 'Ara',
     message: 'Mesaj', endCall: 'Aramayı bitir', available: 'Ulaşılabilir', unavailable: 'Şu an ulaşılamıyor',
