@@ -283,3 +283,232 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* KRP application surfaces — shared archival language */
+.detective-desktop {
+  --desk-system-accent: #B08A4A;
+  --desk-window-edge: rgba(31, 61, 54, 0.22);
+  --desk-window-edge-active: rgba(176, 138, 74, 0.62);
+  --desk-window-title-top: #F7F1E5;
+  --desk-window-title-bottom: #E8DFCE;
+}
+
+.detective-mobile-shell {
+  --mobile-accent: #E3C98F;
+  --mobile-safe-accent: #B08A4A;
+}
+
+.casebook-app .detective-index li > button.is-active {
+  border-color: rgba(176, 138, 74, 0.42);
+  background: rgba(31, 61, 54, 0.1);
+  box-shadow: inset 3px 0 #B08A4A;
+  color: #1F3D36;
+}
+
+.casebook-app .casebook-page > header {
+  border-bottom-color: rgba(30, 39, 36, 0.16);
+}
+
+.casebook-app .casebook-page > header h3,
+.casebook-app .casebook-leads > header strong,
+.casebook-contact-actions > header strong {
+  color: #1E2724;
+  font-family: var(--font-editorial, Georgia, serif);
+}
+
+.casebook-app .casebook-leads button,
+.casebook-contact-actions li > button {
+  border-color: rgba(30, 39, 36, 0.14);
+  background: rgba(251, 248, 240, 0.92);
+}
+
+.casebook-app .casebook-leads button:not(:disabled):hover,
+.casebook-contact-actions li > button:not(:disabled):hover {
+  border-color: rgba(176, 138, 74, 0.56);
+  background: #F4EFE3;
+}
+
+.case-dispatch-app > .detective-app__header {
+  background: rgba(251, 248, 240, 0.96);
+  border-bottom-color: rgba(30, 39, 36, 0.16);
+}
+
+.case-dispatch__case-card,
+.case-dispatch__summary,
+.case-dispatch__evidence,
+.case-dispatch__routing,
+.case-dispatch__filings {
+  border-color: rgba(30, 39, 36, 0.14);
+  background-color: #FBF8F0;
+}
+
+.case-dispatch__case-card strong,
+.case-dispatch__status strong {
+  color: #1E2724;
+}
+
+.case-dispatch__document-heading span,
+.case-dispatch__summary small,
+.case-dispatch__evidence header small,
+.case-dispatch__routing header small,
+.case-dispatch__filings header small {
+  color: #5F6962;
+  font-family: var(--font-mono, monospace);
+  letter-spacing: 0.06em;
+}
+
+.finder-app__chrome {
+  border-bottom-color: rgba(30, 39, 36, 0.16);
+  background: rgba(230, 223, 206, 0.96);
+}
+
+.finder-toolbar {
+  background: transparent;
+}
+
+.finder-file-list__columns {
+  background: #E6DFCE;
+  color: #46524C;
+}
+
+.finder-file-list li > button.is-active {
+  background: #1F3D36;
+  color: #FBF8F0;
+}
+
+.finder-file-list li > button.is-active .finder-file-list__kind,
+.finder-file-list li > button.is-active .finder-file-list__received,
+.finder-file-list li > button.is-active .finder-status {
+  color: rgba(251, 248, 240, 0.82);
+}
+
+.finder-inspector__header {
+  border-bottom-color: rgba(30, 39, 36, 0.14);
+  background: #FBF8F0;
+}
+
+.workspace-topbar {
+  background: linear-gradient(180deg, #29483F, #142B26);
+}
+
+.workspace-rail {
+  background: #142B26;
+}
+
+.workspace-rail__item.is-active {
+  border-left-color: #E3C98F;
+  background: rgba(227, 201, 143, 0.14);
+}
+
+.workspace-sidebar {
+  background: #29483F;
+}
+
+.workspace-channel-group li > button:hover,
+.workspace-nav-row:hover {
+  background: rgba(227, 201, 143, 0.12);
+}
+
+.workspace-channel-group li > button[aria-current="page"],
+.workspace-channel-group li > button.is-active {
+  background: rgba(227, 201, 143, 0.18);
+  color: #FFF9EA;
+}
+
+.workspace-composer {
+  border-top-color: rgba(176, 138, 74, 0.28);
+}
+
+.workspace-composer textarea:focus,
+.workspace-composer__field:focus-within {
+  border-color: rgba(176, 138, 74, 0.7);
+  box-shadow: 0 0 0 3px rgba(176, 138, 74, 0.12);
+}
+
+.safari-chrome {
+  border-bottom-color: rgba(30, 39, 36, 0.16);
+  background: linear-gradient(180deg, #F4EFE3, #E6DFCE);
+}
+
+.safari-address input {
+  border-color: rgba(30, 39, 36, 0.15);
+  background: #FBF8F0;
+}
+
+.safari-search-header h1,
+.safari-article > header h1 {
+  color: #1E2724;
+  font-family: var(--font-editorial, Georgia, serif);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.safari-start-suggestions button:not(:disabled):hover {
+  border-color: rgba(176, 138, 74, 0.54);
+  background: #F4EFE3;
+}
+
+.case-board-toolbar {
+  border-bottom-color: rgba(227, 201, 143, 0.22);
+  background: linear-gradient(180deg, #29483F, #142B26);
+}
+
+.case-board-toolbar__mark {
+  border-color: rgba(227, 201, 143, 0.48);
+  border-radius: 5px;
+  background: linear-gradient(145deg, #E3C98F, #B08A4A);
+}
+
+.case-board-toolbar__mark img {
+  filter: brightness(0) saturate(100%) invert(15%) sepia(13%) saturate(1000%) hue-rotate(108deg) brightness(90%);
+}
+
+.case-board-card {
+  border-color: rgba(176, 138, 74, 0.42);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(227, 201, 143, 0.08);
+}
+
+.case-board-card__caption {
+  border-top-color: rgba(30, 39, 36, 0.14);
+  background: #FBF8F0;
+  color: #1E2724;
+}
+
+.case-board-card__caption strong {
+  color: #1E2724;
+  font-family: var(--font-editorial, Georgia, serif);
+}
+
+.casebook-app :is(input, textarea, select):focus-visible,
+.case-dispatch-app :is(input, textarea, select):focus-visible,
+.finder-app :is(input, textarea, select):focus-visible,
+.inbox-workspace :is(input, textarea, select):focus-visible,
+.safari-app :is(input, textarea, select):focus-visible {
+  outline: 2px solid #B08A4A;
+  outline-offset: 2px;
+}
+
+.casebook-app button:focus-visible,
+.case-dispatch-app button:focus-visible,
+.finder-app button:focus-visible,
+.inbox-workspace button:focus-visible,
+.safari-app button:focus-visible,
+.case-board-app button:focus-visible {
+  outline-color: #B08A4A;
+}
+
+@media (max-width: 760px) {
+  .detective-mobile-shell .casebook-app .casebook-page > header h3,
+  .detective-mobile-shell .safari-article > header h1 {
+    font-size: clamp(1.25rem, 5vw, 1.65rem);
+  }
+
+  .detective-mobile-shell .case-dispatch__filings,
+  .detective-mobile-shell .case-dispatch__summary,
+  .detective-mobile-shell .case-dispatch__evidence,
+  .detective-mobile-shell .case-dispatch__routing {
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(30, 39, 36, 0.05);
+  }
+}
