@@ -1,3 +1,5 @@
+import './krp-archive-theme.css'
+
 export * from './CasebookApp'
 export * from './CaseDispatchApp'
 export * from './CaseBoardApp'
