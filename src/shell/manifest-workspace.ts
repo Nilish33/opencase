@@ -314,7 +314,7 @@ export function createManifestWorkspaceModels(
   assetDeliveryUrl?: ShellAssetDeliveryUrl,
   interfaceLocale: AppLocale = 'en',
 ): ManifestWorkspaceModels {
-  const copy: WorkspaceCopy = interfaceLocale === 'tr' ? WORKSPACE_COPY.tr : WORKSPACE_COPY.en
+  const copy = (interfaceLocale === 'tr' ? WORKSPACE_COPY.tr : WORKSPACE_COPY.en) as WorkspaceCopy
   const callerId = manifest.opening.call?.from ?? 'case-desk'
   const callerName = castText(manifest, callerId, 'name') ?? copy.caller
   const openingText = manifest.opening.call?.text ?? manifest.case.synopsis
