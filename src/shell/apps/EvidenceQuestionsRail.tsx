@@ -15,7 +15,7 @@ export interface EvidenceQuestionsLabels {
   readonly noQuestions: string
 }
 
-const LABELS: Readonly<Record<AppLocale, EvidenceQuestionsLabels>> = {
+const LABELS_BASE = {
   tr: {
     evidence: 'Kanıt',
     questions: 'Sorular',
@@ -36,7 +36,14 @@ const LABELS: Readonly<Record<AppLocale, EvidenceQuestionsLabels>> = {
     noEvidence: 'No evidence yet.',
     noQuestions: 'No open questions.',
   },
+} as const
+
+const LABELS: Readonly<Record<AppLocale, EvidenceQuestionsLabels>> = {
+  ...LABELS_BASE,
+  ru: { ...LABELS_BASE.en, evidence: 'Доказательства', questions: 'Вопросы', observed: 'Изучено', available: 'Новое', open: 'Открыто', answered: 'Получен ответ', noEvidence: 'Доказательств пока нет.', noQuestions: 'Открытых вопросов нет.' },
 }
+
+
 
 export interface EvidenceQuestionsRailProps {
   readonly model: EvidenceQuestionsViewModel
