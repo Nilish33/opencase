@@ -1,12 +1,12 @@
 import { createContext, type ReactNode, useContext, useLayoutEffect } from 'react'
 
-export type AppLocale = 'tr' | 'en'
+export type AppLocale = 'tr' | 'en' | 'ru'
 
 export const DEFAULT_APP_LOCALE: AppLocale = 'en'
 
 function supportedLocale(value: string | undefined): AppLocale | undefined {
   const base = value?.trim().split(/[-_]/u, 1)[0]?.toLowerCase()
-  return base === 'tr' || base === 'en' ? base : undefined
+  return base === 'tr' || base === 'en' || base === 'ru' ? base : undefined
 }
 
 /**
@@ -72,6 +72,6 @@ export function useUiCopy<T>(catalog: Readonly<Record<AppLocale, T>>): T {
   return catalog[useUiLocale()]
 }
 
-export function localeTag(locale: AppLocale): 'tr-TR' | 'en-US' {
-  return locale === 'tr' ? 'tr-TR' : 'en-US'
+export function localeTag(locale: AppLocale): 'tr-TR' | 'en-US' | 'ru-RU' {
+  return locale === 'tr' ? 'tr-TR' : locale === 'ru' ? 'ru-RU' : 'en-US'
 }
