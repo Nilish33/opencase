@@ -31,12 +31,19 @@ describe('UiLocaleProvider', () => {
     })
     expect(document.documentElement.lang).toBe('en-US')
 
+    await act(async () => {
+      root.render(<UiLocaleProvider locale="ru"><span>Русский</span></UiLocaleProvider>)
+    })
+    expect(document.documentElement.lang).toBe('ru-RU')
+
     await act(async () => root.unmount())
     expect(document.documentElement.lang).toBe('tr-TR')
   })
 
   it('negotiates supported browser languages in preference order', () => {
     expect(detectBrowserLocale(['tr-TR', 'en-US'])).toBe('tr')
+    expect(detectBrowserLocale(['ru-RU', 'en-US'])).toBe('ru')
+    expect(detectBrowserLocale(['fr-FR', 'ru-RU'])).toBe('ru')
     expect(detectBrowserLocale(['fr-FR', 'en-GB'])).toBe('en')
     expect(detectBrowserLocale(['fr-FR', 'TR-cy'])).toBe('tr')
     expect(detectBrowserLocale(['  en_US  '])).toBe('en')
