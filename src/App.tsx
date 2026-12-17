@@ -211,7 +211,7 @@ interface AppCopy {
   readonly commandErrorFallback: string
 }
 
-const APP_COPY_BASE = {
+const APP_COPY_BASE: Readonly<Record<'tr' | 'en', AppCopy>> = {
   tr: {
     newEvidence: 'Yeni kanıt',
     evidence: 'Kanıt',
