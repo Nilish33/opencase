@@ -211,7 +211,7 @@ interface AppCopy {
   readonly commandErrorFallback: string
 }
 
-const APP_COPY: Readonly<Record<AppLocale, AppCopy>> = {
+const APP_COPY_BASE = {
   tr: {
     newEvidence: 'Yeni kanıt',
     evidence: 'Kanıt',
@@ -437,6 +437,85 @@ const APP_COPY: Readonly<Record<AppLocale, AppCopy>> = {
       'case-ended': 'This case is closed. No new actions can be taken.',
     },
     commandErrorFallback: 'This action cannot be taken right now.',
+  },
+} as const
+
+const APP_COPY: Readonly<Record<AppLocale, AppCopy>> = {
+  ...APP_COPY_BASE,
+  ru: {
+    ...APP_COPY_BASE.en,
+    newEvidence: 'Новое доказательство', evidence: 'Доказательства',
+    evidenceAdded: (title) => `«${title}» добавлено в файлы доказательств.`,
+    evidenceAddedMany: (count) => `Добавлено новых материалов: ${count}.`,
+    dispatchReady: 'Ожидает новое согласование.', dispatchReadyMany: (count) => `Ожидают согласования: ${count}.`,
+    contactResearchReady: 'Готов новый запрос на проверку контакта.',
+    contactResearchReadyMany: (count) => `Готовы новые запросы на проверку контактов: ${count}.`,
+    evidenceInspected: (title) => `«${title}» изучено. Результаты добавлены в заметки дела.`,
+    deductionVerified: 'Вывод подтверждён доказательствами.',
+    actionCompleted: 'Действие выполнено. Новые сведения внесены в заметки дела.',
+    actionFailed: 'Не удалось выполнить действие. Попробуйте ещё раз.', actionUnavailable: 'Это действие больше недоступно.',
+    dispatchCompleted: 'Действие отправлено. Результат сохранён в материалах дела.',
+    activeCallFirst: 'Сначала завершите текущий разговор.', lineBusy: 'Линия занята. Попробуйте позвонить позже.',
+    callFailed: 'Не удалось выполнить звонок. Проверьте соединение и повторите попытку.',
+    contactUnavailable: 'Этого человека больше нет в телефонной книге.', conversation: 'Разговор',
+    callCompleted: 'Разговор завершён. Новые сведения добавлены в заметки дела.',
+    noAdditionalFinding: 'Запись проверена; дополнительных сведений не обнаружено.',
+    forensicsReviewComplete: (title, detail) => `Проверка «${title}» завершена. ${detail}`,
+    forensicsReviewRequest: (lead, title) => `${lead}, проверьте запись «${title}»: изучите содержимое и важные детали.`,
+    newPerson: 'Новый человек', forensicsReviewNotice: (title, lead) => `Проверка «${title}» завершена. ${lead} передал результаты.`,
+    forensicsRequestNotice: (subject, lead) => `Запрос «${subject}» обработан. ${lead} прислал ответ.`,
+    forensicsReviewFailed: 'Не удалось завершить проверку. Отправьте запись ещё раз.',
+    forensicsRequestFailed: 'Не удалось выполнить запрос. Отправьте вопрос ещё раз.',
+    recordUnavailable: 'Эта запись больше недоступна.', recordAlreadyReviewed: 'Эта запись уже проверена.',
+    forensicsCompletingReview: (lead) => `${lead} завершает текущую проверку.`,
+    sentForReview: (title, lead) => `«${title}» отправлено на проверку: ${lead}.`,
+    researchUnavailable: 'Этот исследовательский запрос больше недоступен.',
+    forensicsCompletingRequest: (lead) => `${lead} обрабатывает текущий запрос.`,
+    investigationRequest: 'Запрос по расследованию', requestSent: (subject, lead) => `Запрос «${subject}» отправлен: ${lead}.`,
+    noRequests: 'Запросов пока нет.', forensicReview: 'Криминалистическая проверка', now: 'Сейчас', typing: 'печатает',
+    detective: 'Детектив', investigatorRole: 'Ведущий расследования', system: 'Система',
+    contactAdded: (name) => `${name} добавлен в контакты.`, openContact: (name) => `Открыть контакт ${name} на телефоне`,
+    openContactAccessible: (name) => `Открыть карточку контакта ${name} на телефоне`,
+    bureau: 'Бюро КРП', forensicsLeadRole: 'Внутренняя группа · Руководитель экспертизы', askLead: 'Написать эксперту',
+    caseDeskTopic: 'Активное дело, полевые заметки и рабочие уведомления',
+    forensicsTopic: 'Проверка доказательств и запросы по расследованию',
+    operations: 'операции', operationsTopic: 'Координация на местах', evidenceChain: 'цепочка-хранения',
+    evidenceChainTopic: 'Передача и хранение доказательств', shiftHandoff: 'передача-смены',
+    shiftHandoffTopic: 'Заметки смены и незавершённые задачи', officeManagement: 'управление-бюро',
+    officeManagementTopic: 'Внутренние объявления команды', casebookApp: 'Материалы дела',
+    caseBoardApp: 'Доска расследования', dispatchApp: 'Распоряжения', inboxApp: 'Почта', evidenceRailApp: 'Доказательства / Вопросы',
+    deductionUnavailable: 'Этот вывод больше нельзя оценить.',
+    searchUnavailable: 'Для этого поиска нет проверенного маршрута. Используйте предложенные исследовательские задачи.',
+    desktopAria: (title) => `Рабочий стол расследования: ${title}`, finalSubmission: 'Передача итогового дела',
+    caseAction: 'Действие по делу', finalDecision: 'Окончательное решение', consequentialAction: 'Решение с последствиями',
+    confirmAction: 'Вы действительно хотите выполнить это действие?',
+    actionConsequence: 'Это действие может окончательно изменить ход расследования.',
+    duration: (minutes) => `Займёт ${minutes} мин.`, cancel: 'Отмена', submitFinalReport: 'Отправить итоговый отчёт',
+    approveAndSend: 'Утвердить и отправить', takeAction: 'Выполнить действие', inspectDesktop: 'Осмотреть рабочий стол',
+    playAgain: 'Играть снова', newInvestigation: 'Новое расследование',
+    restartTitle: 'Начать это дело заново?',
+    restartDescription: 'Наблюдения, выводы, разговоры, прошедшее время и расположение окон будут удалены.',
+    eraseAndRestart: 'Удалить и начать заново', unknownCaller: 'Неизвестный абонент', caseLiaison: 'Куратор дела',
+    secureCaseLine: 'Защищённая линия КРП', incomingCall: 'Входящий вызов', newCaseCall: 'Вызов по новому делу',
+    incomingCallAria: (title) => `Входящий вызов по делу «${title}»`, bootFailed: 'Не удалось открыть рабочее место дела',
+    bootPreparing: 'Подготовка защищённого рабочего места',
+    bootFailureDetail: 'Не удалось загрузить материалы дела. Обновите страницу и попробуйте снова.',
+    loading: 'Загрузка', connectionFailed: 'Не удалось подключиться. Обновите страницу и попробуйте снова.',
+    caseStartFailed: 'Не удалось начать дело. Попробуйте ещё раз.', caseResetFailed: 'Не удалось сбросить дело. Попробуйте ещё раз.',
+    commandErrors: {
+      'evidence-locked': 'Это доказательство пока недоступно. Сначала изучите открытые зацепки.',
+      'evidence-already-observed': 'Это доказательство уже изучено.',
+      'evidence-not-observed': 'Перед этим действием необходимо изучить связанное доказательство.',
+      'deduction-unproven': 'Пока недостаточно доказательств для этого вывода.',
+      'deduction-requires-support': 'Сначала завершите предыдущие выводы.',
+      'deduction-already-supported': 'Этот вывод уже подтверждён.',
+      'actor-unavailable': 'Сейчас этот человек недоступен для разговора.',
+      'affordance-unavailable': 'Эта возможность больше недоступна. Проверьте текущие зацепки.',
+      'affordance-command-mismatch': 'Сейчас это действие нельзя выполнить таким способом.',
+      'final-conclusion-locked': 'Окончательное решение по этому делу уже принято.',
+      'case-ended': 'Дело закрыто. Новые действия невозможны.',
+    },
+    commandErrorFallback: 'Сейчас это действие невозможно выполнить.',
   },
 }
 
@@ -2487,7 +2566,7 @@ export default function App() {
   const [profileStore] = useState<PlayerProfileStore>(() => {
     const defaultLocale = detectBrowserLocale()
     return createPlayerProfileStore({
-      defaultDisplayName: defaultLocale === 'tr' ? 'Dedektif' : 'Detective',
+      defaultDisplayName: defaultLocale === 'tr' ? 'Dedektif' : defaultLocale === 'ru' ? 'Детектив' : 'Detective',
       defaultLocale,
     })
   })
