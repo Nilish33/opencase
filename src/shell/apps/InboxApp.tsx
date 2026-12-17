@@ -69,7 +69,7 @@ export interface InboxLabels {
   readonly forensicsPlaceholder: string
 }
 
-const LABELS_BASE = {
+const LABELS_BASE: Readonly<Record<'tr' | 'en', InboxLabels>> = {
   tr: {
     title: 'Dedektif Ekibi', eyebrow: 'Güvenli ekip alanı', threads: 'Kanallar ve mesajlar', unread: 'Okunmamış',
     noThreads: 'Gelen kutusu boş.', noThreadSelected: 'Okumak için bir yazışma seçin.', replyPlaceholder: 'Yanıtınızı yazın…',
