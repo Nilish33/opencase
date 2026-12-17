@@ -61,7 +61,7 @@ const WORKSPACE_COPY = {
   },
 } as const
 
-type WorkspaceCopy = typeof WORKSPACE_COPY[AppLocale]
+type WorkspaceCopy = typeof WORKSPACE_COPY.en
 
 export interface ShellPublicAssetHandle {
   readonly id: string
@@ -314,7 +314,7 @@ export function createManifestWorkspaceModels(
   assetDeliveryUrl?: ShellAssetDeliveryUrl,
   interfaceLocale: AppLocale = 'en',
 ): ManifestWorkspaceModels {
-  const copy = WORKSPACE_COPY[interfaceLocale]
+  const copy: WorkspaceCopy = interfaceLocale === 'tr' ? WORKSPACE_COPY.tr : WORKSPACE_COPY.en
   const callerId = manifest.opening.call?.from ?? 'case-desk'
   const callerName = castText(manifest, callerId, 'name') ?? copy.caller
   const openingText = manifest.opening.call?.text ?? manifest.case.synopsis
