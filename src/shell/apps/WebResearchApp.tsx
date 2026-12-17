@@ -52,7 +52,7 @@ export interface WebResearchLabels {
   readonly resultCount: (count: number) => string
 }
 
-const LABELS_BASE = {
+const LABELS_BASE: Readonly<Record<'tr' | 'en', WebResearchLabels>> = {
   tr: {
     title: 'Safari', eyebrow: 'Araştırma önerileri', searchPlaceholder: 'Ara veya web sitesi adı gir',
     search: 'Ara', searching: 'Aranıyor…', results: 'Arama sonuçları', noResults: 'Bu arama için sonuç bulunamadı.',
