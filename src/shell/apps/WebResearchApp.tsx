@@ -95,6 +95,12 @@ const START_FAVORITES = {
     { icon: mapIcon, title: 'Maps', detail: 'Addresses and locations' },
     { icon: buildingIcon, title: 'Company Registry', detail: 'Business records' },
   ],
+  ru: [
+    { icon: landmarkIcon, title: 'Открытые реестры', detail: 'Официальные архивы' },
+    { icon: newspaperIcon, title: 'Архив новостей', detail: 'Местные источники' },
+    { icon: mapIcon, title: 'Карты', detail: 'Адреса и расположение' },
+    { icon: buildingIcon, title: 'Реестр компаний', detail: 'Сведения об организациях' },
+  ],
 } as const satisfies Readonly<Record<AppLocale, readonly { icon: string; title: string; detail: string }[]>>
 
 type StartFavorite = { readonly icon: string; readonly title: string; readonly detail: string }
