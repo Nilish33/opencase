@@ -52,7 +52,7 @@ export interface WebResearchLabels {
   readonly resultCount: (count: number) => string
 }
 
-const LABELS: Readonly<Record<AppLocale, WebResearchLabels>> = {
+const LABELS_BASE = {
   tr: {
     title: 'Safari', eyebrow: 'Araştırma önerileri', searchPlaceholder: 'Ara veya web sitesi adı gir',
     search: 'Ara', searching: 'Aranıyor…', results: 'Arama sonuçları', noResults: 'Bu arama için sonuç bulunamadı.',
@@ -73,7 +73,14 @@ const LABELS: Readonly<Record<AppLocale, WebResearchLabels>> = {
     forward: 'Forward', newTab: 'New tab', secureConnection: 'Secure connection', toolbar: 'toolbar',
     resultCount: (count) => `${count} ${count === 1 ? 'result' : 'results'}`,
   },
+} as const
+
+const LABELS: Readonly<Record<AppLocale, WebResearchLabels>> = {
+  ...LABELS_BASE,
+  ru: { ...LABELS_BASE.en, title: 'Браузер', eyebrow: 'Материалы для исследования', searchPlaceholder: 'Введите запрос или адрес сайта', search: 'Найти', searching: 'Поиск…', results: 'Результаты поиска', noResults: 'По этому запросу ничего не найдено.', noPage: 'Введите тему для поиска.', backToResults: 'Вернуться к результатам', save: 'Добавить в закладки', saved: 'Убрать из закладок', openResult: 'Открыть результат', startPage: 'Начальная страница', favorites: 'Избранное', suggestedSearches: 'Предлагаемые запросы', privacyReport: 'Отчёт о конфиденциальности', privacyMessage: 'В этой закрытой сессии исследования межсайтовое отслеживание отключено.', sidebar: 'Боковая панель', forward: 'Вперёд', newTab: 'Новая вкладка', secureConnection: 'Защищённое соединение', toolbar: 'панель инструментов', resultCount: (count: number) => `Результатов: ${count}` },
 }
+
+
 
 const START_FAVORITES = {
   tr: [
