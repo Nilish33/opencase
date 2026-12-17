@@ -59,7 +59,7 @@ const WORKSPACE_COPY = {
     inApplicationPrefix: 'In the ', inApplication: 'app.', minute: 'min', second: 'sec',
     readyToSubmitPlural: 'actions ready to submit',
   },
-} as const
+}
 
 type WorkspaceCopy = typeof WORKSPACE_COPY.en
 
