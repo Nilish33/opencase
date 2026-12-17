@@ -1,0 +1,136 @@
+
+/* KRP — shared archival visual theme */
+
+:root {
+  --krp-paper: #F4EFE3;
+  --krp-surface: #FBF8F0;
+  --krp-secondary: #E6DFCE;
+  --krp-ink: #1E2724;
+  --krp-muted: #5F6962;
+  --krp-green: #1F3D36;
+  --krp-green-deep: #142B26;
+  --krp-brass: #B08A4A;
+  --krp-brass-light: #E3C98F;
+  --krp-signal: #8E2F2A;
+  --krp-success: #2F7A63;
+  --krp-warning: #8A6420;
+}
+
+/* Casebook */
+.casebook-app {
+  --casebook-accent: var(--krp-brass);
+  --casebook-accent-soft: var(--krp-brass-light);
+  --casebook-line: rgba(30, 39, 36, 0.15);
+  --casebook-secondary: #46524C;
+  --casebook-sidebar: var(--krp-secondary);
+  background: var(--krp-paper);
+  color: var(--krp-ink);
+}
+
+.casebook-app > .detective-app__header {
+  background: var(--krp-surface);
+  border-bottom-color: var(--casebook-line);
+}
+
+.casebook-app .casebook-app__layout {
+  background: var(--krp-paper);
+}
+
+.casebook-app .casebook-sidebar {
+  background: var(--krp-secondary);
+}
+
+/* Case dispatch */
+.case-dispatch-app {
+  --dispatch-navy: var(--krp-green);
+  --dispatch-navy-deep: var(--krp-green-deep);
+  --dispatch-blue: #526B60;
+  --dispatch-blue-soft: var(--krp-secondary);
+  --dispatch-paper: var(--krp-surface);
+  --dispatch-canvas: var(--krp-paper);
+  --dispatch-ink: var(--krp-ink);
+  --dispatch-muted: var(--krp-muted);
+  --dispatch-line: #D1C8B6;
+  --dispatch-red: var(--krp-signal);
+  --dispatch-amber: var(--krp-warning);
+  --dispatch-green: var(--krp-success);
+  background: var(--krp-paper);
+  color: var(--krp-ink);
+}
+
+.case-dispatch .case-dispatch__rail {
+  background: var(--krp-secondary);
+  border-right-color: #D1C8B6;
+}
+
+/* Evidence files */
+.finder-app {
+  --finder-blue: var(--krp-green);
+  --finder-blue-soft: rgba(31, 61, 54, 0.12);
+  --finder-canvas: var(--krp-paper);
+  --finder-sidebar: var(--krp-secondary);
+  --finder-panel: var(--krp-surface);
+  --finder-line: rgba(30, 39, 36, 0.15);
+  --finder-text: var(--krp-ink);
+  --finder-muted: var(--krp-muted);
+  --finder-red: var(--krp-signal);
+  --finder-green: var(--krp-success);
+}
+
+/* Internal correspondence */
+.inbox-workspace {
+  --workspace-aubergine: var(--krp-green);
+  --workspace-aubergine-deep: var(--krp-green-deep);
+  --workspace-sidebar: #29483F;
+  --workspace-sidebar-active: #8A6B37;
+  --workspace-ink: var(--krp-ink);
+  --workspace-muted: var(--krp-muted);
+  --workspace-line: #D1C8B6;
+  --workspace-hover: #F4EFE3;
+  background: var(--krp-surface);
+}
+
+.inbox-workspace .workspace-topbar {
+  background: var(--krp-green-deep);
+}
+
+/* Web research */
+.safari-app {
+  --safari-bg: var(--krp-paper);
+  --safari-bar: #E6DFCE;
+  --safari-field: var(--krp-surface);
+  --safari-line: rgba(30, 39, 36, 0.16);
+  --safari-line-soft: rgba(30, 39, 36, 0.09);
+  --safari-text: var(--krp-ink);
+  --safari-muted: var(--krp-muted);
+  --safari-blue: var(--krp-green);
+  --safari-blue-soft: rgba(31, 61, 54, 0.1);
+}
+
+/* Investigation board */
+.case-board-app {
+  --board-ink: var(--krp-ink);
+  --board-paper: var(--krp-paper);
+  background: #192D27;
+}
+
+.case-board-app .case-board-toolbar {
+  background: var(--krp-green-deep);
+  border-bottom-color: rgba(227, 201, 143, 0.2);
+}
+
+.case-board-app .case-board-toolbar__mark {
+  border-color: rgba(227, 201, 143, 0.35);
+  background: var(--krp-green);
+}
+
+/* Consistent keyboard focus */
+.casebook-app button:focus-visible,
+.case-dispatch-app button:focus-visible,
+.finder-app button:focus-visible,
+.inbox-workspace button:focus-visible,
+.safari-app button:focus-visible,
+.case-board-app button:focus-visible {
+  outline: 2px solid var(--krp-brass);
+  outline-offset: 2px;
+}
