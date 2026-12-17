@@ -64,7 +64,7 @@ export interface CaseBoardLabels {
   readonly removeConnection: (from: string, to: string) => string
 }
 
-const LABELS: Readonly<Record<AppLocale, CaseBoardLabels>> = {
+const LABELS_BASE = {
   tr: {
     appName: 'Vaka Panosu', eyebrow: 'Çalışma alanı', description: 'Kişileri ve görsel kanıtları kendi bağlantılarınla düzenle.',
     instructions: 'Kartları sürükle. Kırmızı ip çekmek için iki raptiyeye sırayla tıkla.', people: 'Kişi', evidence: 'Görsel',
@@ -89,7 +89,14 @@ const LABELS: Readonly<Record<AppLocale, CaseBoardLabels>> = {
     chooseSecondPin: (pin) => `${pin} selected. Select the second pin.`,
     removeConnection: (from, to) => `Remove the connection between ${from} and ${to}`,
   },
+} as const
+
+const LABELS: Readonly<Record<AppLocale, CaseBoardLabels>> = {
+  ...LABELS_BASE,
+  ru: { ...LABELS_BASE.en, appName: 'Доска расследования', eyebrow: 'Рабочее пространство', description: 'Связывайте людей и визуальные доказательства.', instructions: 'Перетаскивайте карточки. Чтобы соединить две точки красной нитью, выберите их по очереди.', people: 'Люди', evidence: 'Изображения', connections: 'Связи', emptyTitle: 'Доска пока пуста', emptyBody: 'Новые люди и визуальные доказательства появятся здесь по мере расследования.', connectPin: 'Выберите точку для связи', selectedPin: 'Выбранная точка', cancelSelection: 'Отменить выбор', clearConnections: 'Удалить все связи', openEvidence: 'Увеличить доказательство', unavailableImage: 'Предпросмотр изображения недоступен', connectionAdded: 'Связь добавлена.', connectionRemoved: 'Связь удалена.', connectionRemovedDirectly: 'Связь удалена с доски.', moveHint: 'Карточку также можно перемещать стрелками.', personCard: 'КАРТОЧКА ЛИЦА', boardSummary: 'Сводка доски', chooseSecondPin: (pin: string) => `Выбрана точка «${pin}». Выберите вторую точку.`, removeConnection: (from: string, to: string) => `Удалить связь между «${from}» и «${to}»` },
 }
+
+
 
 export interface CaseBoardAppProps {
   readonly model: CaseBoardViewModel
