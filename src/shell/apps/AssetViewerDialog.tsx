@@ -52,6 +52,17 @@ const COPY: Readonly<Record<AppLocale, AssetViewerCopy>> = {
     retry: 'Close the preview and try again.',
     download: 'Download file',
   },
+  ru: {
+    kinds: { image: 'Изображение', audio: 'Аудио', video: 'Видео', document: 'Документ', file: 'Файл' },
+    description: (kind) => `Защищённый просмотр материала дела: ${kind.toLocaleLowerCase('ru-RU')}.`,
+    close: 'Закрыть',
+    evidencePreview: 'Предпросмотр доказательства',
+    opening: 'Открытие файла…',
+    preparing: 'Подготовка защищённого просмотра.',
+    failed: 'Не удалось открыть файл.',
+    retry: 'Закройте окно предпросмотра и попробуйте снова.',
+    download: 'Скачать файл',
+  },
 }
 
 export function AssetViewerDialog({ asset, onClose }: AssetViewerDialogProps) {
