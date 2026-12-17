@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { AppLocale } from '../ui-locale'
 
 export interface DesktopBounds {
   x: number
