@@ -109,7 +109,7 @@ export interface PhoneLabels {
   readonly returnHome: string
 }
 
-const LABELS: Readonly<Record<AppLocale, PhoneLabels>> = {
+const LABELS_BASE = {
   tr: {
     title: 'Dedektif iPhone', eyebrow: 'Saha hattı', contacts: 'Kişiler', recentCalls: 'Son Aramalar', call: 'Ara',
     message: 'Mesaj', endCall: 'Aramayı bitir', available: 'Ulaşılabilir', unavailable: 'Şu an ulaşılamıyor',
@@ -150,7 +150,14 @@ const LABELS: Readonly<Record<AppLocale, PhoneLabels>> = {
     searchContacts: 'Search contacts', search: 'Search', callFilter: 'Call filter', all: 'All', openContact: 'Open contact.',
     bottomNavigation: 'Bottom navigation', returnHome: 'Return to Home Screen',
   },
+} as const
+
+const LABELS: Readonly<Record<AppLocale, PhoneLabels>> = {
+  ...LABELS_BASE,
+  ru: { ...LABELS_BASE.en, title: 'Телефон детектива', eyebrow: 'Линия связи', contacts: 'Контакты', recentCalls: 'Недавние вызовы', call: 'Позвонить', message: 'Сообщение', endCall: 'Завершить вызов', available: 'Доступен', unavailable: 'Сейчас недоступен', noContacts: 'Список контактов пуст.', noCalls: 'Вызовов пока нет.', incoming: 'Входящий', outgoing: 'Исходящий', missed: 'Пропущенный', incomingCall: 'Входящий вызов по делу', connected: 'Защищённая линия подключена', answer: 'Ответить', decline: 'Отклонить', returnCall: 'Перезвонить', beginCase: 'Принять дело', briefing: 'Заметка к вызову', noActions: 'Сейчас нет доступных действий.', phoneNumber: 'Телефон', operator: 'Оператор', source: 'Источник', newlyAdded: 'Добавлен недавно', dialing: 'Вызов…', speaking: 'Разговор продолжается', ending: 'Завершение вызова', callEnded: 'Вызов завершён', callResult: 'Итог разговора', closeResult: 'Готово', secureLine: 'КРП · защищённая линия', resultFallback: 'Разговор завершён. Новые сведения добавлены в материалы дела.', detective: 'Детектив', autoComplete: 'Разговор завершится автоматически', voiceConnecting: 'Подключение…', voiceLive: 'Голосовой канал активен', voiceClosing: 'Закрытие линии', networkConnected: 'Мобильная сеть подключена', caseClock: (time: string) => `Время дела: ${time}`, lineActions: 'Действия на линии', caseLine: 'Линия дела', actionsReady: (count: number) => `Готово действий: ${count}`, secureAction: 'По защищённой линии', homeDate: '25 августа, вторник', now: 'сейчас', waitingAction: 'Ожидается новое действие', quickContact: 'БЫСТРЫЙ КОНТАКТ', apps: 'Приложения' },
 }
+
+
 
 export interface PhoneAppProps {
   readonly model: PhoneViewModel
