@@ -57,6 +57,7 @@ export function AssetGlyph({ kind }: { readonly kind: AssetKind }) {
 const ASSET_GLYPHS: Readonly<Record<AppLocale, Record<AssetKind, string>>> = {
   tr: { image: 'GÖR', audio: 'SES', video: 'VİD', document: 'BLG', file: 'DOS' },
   en: { image: 'IMG', audio: 'AUD', video: 'VID', document: 'DOC', file: 'FILE' },
+  ru: { image: 'ИЗО', audio: 'АУД', video: 'ВИД', document: 'ДОК', file: 'ФАЙЛ' },
 }
 
 interface SharedCopy {
@@ -78,6 +79,12 @@ const SHARED_COPY: Readonly<Record<AppLocale, SharedCopy>> = {
     noPreview: 'No preview',
     nextMoves: 'Next moves',
     assetKinds: { image: 'Image', audio: 'Audio recording', video: 'Video', document: 'Document', file: 'File' },
+  },
+  ru: {
+    open: 'Открыть',
+    noPreview: 'Предпросмотр недоступен',
+    nextMoves: 'Следующие действия',
+    assetKinds: { image: 'Изображение', audio: 'Аудиозапись', video: 'Видео', document: 'Документ', file: 'Файл' },
   },
 }
 
