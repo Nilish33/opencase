@@ -767,36 +767,45 @@ function importFailureCopy(locale: PlayerPreferredLocale, error: unknown): {
 } {
   const fallback = locale === 'tr'
     ? 'Vaka eklenemedi. Bağlantıyı ve vaka dosyasını kontrol et.'
-    : 'The case could not be added. Check the link and case files.'
+    : locale === 'ru'
+      ? 'Не удалось добавить дело. Проверьте ссылку и файлы дела.'
+      : 'The case could not be added. Check the link and case files.'
   if (!(error instanceof CaseLibraryClientError)) return { message: fallback }
-  const known: Readonly<Record<string, readonly [string, string]>> = {
+  const known: Readonly<Record<string, readonly [string, string, string]>> = {
     'case-tests-failed': [
       'Vakanın kendi testlerinden biri başarısız oldu.',
       'One or more authored case tests failed.',
+      'Одно или несколько встроенных тестов дела завершились с ошибкой.',
     ],
     'case-validation-failed': [
       'Vaka dosyaları opencase formatına uymuyor.',
       'The case files do not match the opencase format.',
+      'Файлы дела не соответствуют формату КРП.',
     ],
     'direct-yaml-assets-unsupported': [
       'Tek YAML bağlantıları varlık içeremez. Görsel veya ses için GitHub klasörü kullan.',
       'Direct YAML cannot include assets. Use a GitHub folder for images or audio.',
+      'Прямая ссылка YAML не может содержать вложения. Для изображений и аудио используйте папку GitHub.',
     ],
     'direct-yaml-i18n-unsupported': [
       'Tek YAML bağlantısında çeviri anahtarları kullanılamaz. Metinleri doğrudan YAML içine yaz.',
       'Direct YAML cannot use translation keys. Put literal text in the YAML file.',
+      'В одной ссылке YAML нельзя использовать ключи переводов. Укажите текст непосредственно в YAML.',
     ],
     'github-case-not-found': [
       'GitHub bağlantısında bir case.yml bulunamadı.',
       'No case.yml was found at the GitHub URL.',
+      'По ссылке GitHub не найден файл case.yml.',
     ],
     'case-version-conflict': [
       'Bu vaka sürümü farklı içerikle zaten yüklü.',
       'This case version is already installed with different content.',
+      'Эта версия дела уже установлена с другим содержимым.',
     ],
     'unsafe-import-url': [
       'Yalnızca herkese açık ve güvenli HTTPS bağlantıları kullanılabilir.',
       'Only public, safe HTTPS links can be imported.',
+      'Импортировать можно только общедоступные безопасные ссылки HTTPS.',
     ],
   }
   const copy = known[error.code]
@@ -804,7 +813,7 @@ function importFailureCopy(locale: PlayerPreferredLocale, error: unknown): {
     .map((diagnostic) => [diagnostic.path, diagnostic.message].filter(Boolean).join(': '))
     .join('\n')
   return {
-    message: copy ? copy[locale === 'tr' ? 0 : 1] : error.message || fallback,
+    message: copy ? copy[locale === 'tr' ? 0 : locale === 'ru' ? 2 : 1] : error.message || fallback,
     ...(details ? { details } : {}),
   }
 }
