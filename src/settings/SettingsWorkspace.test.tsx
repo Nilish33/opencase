@@ -127,6 +127,26 @@ describe('SettingsWorkspace', () => {
     expect(host.textContent).toContain('Aktif vaka dili')
   })
 
+  it('renders Russian interface copy and offers Russian for new profiles', async () => {
+    const value = props({ locale: 'ru' })
+    await act(async () => root.render(<SettingsWorkspace {...value} />))
+
+    expect(host.querySelector('.settings-workspace')?.getAttribute('data-locale')).toBe('ru')
+    expect(host.textContent).toContain('Настройки')
+    expect(host.textContent).toContain('Библиотека дел')
+
+    const languageButton = buttonWithText(host, 'Язык')
+    await act(async () => languageButton.click())
+    expect(host.textContent).toContain('Язык интерфейса')
+    expect(host.querySelector('input[name$="interface-locale"][value="ru"]')).not.toBeNull()
+
+    await act(async () => buttonWithText(host, 'Профиль').click())
+    await act(async () => buttonWithText(host, 'Создать профиль').click())
+    const localeOptions = [...host.querySelectorAll<HTMLSelectElement>('.settings-create-profile__form select option')]
+      .map((option) => option.value)
+    expect(localeOptions).toEqual(['tr', 'en', 'ru'])
+  })
+
   it('switches, renames, creates, and confirms deletion of profiles', async () => {
     const value = props({ locale: 'en' })
     await act(async () => root.render(<SettingsWorkspace {...value} />))
