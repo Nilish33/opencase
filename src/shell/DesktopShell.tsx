@@ -126,7 +126,7 @@ const SHELL_COPY_BASE = {
   },
 } as const
 
-const SHELL_COPY: Readonly<Record<AppLocale, typeof SHELL_COPY_BASE.en>> = {
+const SHELL_COPY: Readonly<Record<AppLocale, { [K in keyof typeof SHELL_COPY_BASE.en]: string }>> = {
   ...SHELL_COPY_BASE,
   ru: {
     menuBar: 'строка меню', appMenuOpen: 'открыть меню приложений', appMenuClose: 'закрыть меню приложений',
