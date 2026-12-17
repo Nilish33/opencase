@@ -45,7 +45,7 @@ export interface CasebookLabels {
   readonly leadHint: string
 }
 
-const LABELS: Readonly<Record<AppLocale, CasebookLabels>> = {
+const LABELS_BASE = {
   tr: {
     title: 'Vaka Notları', eyebrow: 'Vaka Notları', notes: 'Notlar', deductions: 'Çıkarımlar',
     emptyNotes: 'Henüz bir saha notu yok.', emptyDeductions: 'Henüz değerlendirilecek bir çıkarım yok.',
@@ -67,7 +67,14 @@ const LABELS: Readonly<Record<AppLocale, CasebookLabels>> = {
     openSteps: (count) => `${count} open ${count === 1 ? 'step' : 'steps'}`,
     leadHint: 'Select a step to open the related app.',
   },
+} as const
+
+const LABELS: Readonly<Record<AppLocale, CasebookLabels>> = {
+  ...LABELS_BASE,
+  ru: { ...LABELS_BASE.en, title: 'Материалы дела', eyebrow: 'Материалы дела', notes: 'Заметки', deductions: 'Выводы', emptyNotes: 'Полевых заметок пока нет.', emptyDeductions: 'Пока нет выводов для оценки.', ready: 'Готово', supported: 'Подтверждено', waiting: 'Нужны дополнительные доказательства', result: 'Результат', testDeduction: 'Проверить вывод', openEvidence: 'Открыть доказательство', leads: 'Следующие шаги', openLead: 'Открыть приложение', contactActions: 'Проверка контактов', contactActionsHint: 'Связь с экспертной группой', contactActionReady: 'Проверить', contactActionPending: 'Проверяется', contactActionCompleted: 'Добавлено в контакты', calls: 'Звонки', browser: 'Браузер', files: 'Файлы', teamSpace: 'Рабочая группа', casePlan: 'План расследования', openSteps: (count: number) => `Открытых шагов: ${count}`, leadHint: 'Выберите шаг, чтобы открыть нужное приложение.' },
 }
+
+
 
 export interface CasebookAppProps {
   readonly model: CasebookViewModel
