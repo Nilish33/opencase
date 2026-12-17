@@ -48,7 +48,7 @@ const RESIZE_DIRECTIONS: readonly ResizeDirection[] = [
   'n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw',
 ]
 
-const SHELL_COPY = {
+const SHELL_COPY_BASE = {
   tr: {
     menuBar: 'menü çubuğu',
     appMenuOpen: 'uygulama menüsünü aç',
@@ -124,6 +124,23 @@ const SHELL_COPY = {
     mobileStatus: 'iPhone status bar',
   },
 } as const
+
+const SHELL_COPY: Readonly<Record<AppLocale, typeof SHELL_COPY_BASE.en>> = {
+  ...SHELL_COPY_BASE,
+  ru: {
+    menuBar: 'строка меню', appMenuOpen: 'открыть меню приложений', appMenuClose: 'закрыть меню приложений',
+    settings: 'Настройки', closeSettings: 'Закрыть настройки', moveSettings: 'Перемещение стрелками',
+    openApp: 'открыть приложение', closeApp: 'закрыть приложение', close: 'Закрыть', showApp: 'показать приложение',
+    window: 'окно', windowControls: 'Управление окном', closeWindow: 'закрыть окно', minimizeWindow: 'свернуть окно',
+    maximizeWindow: 'развернуть окно', restoreWindow: 'восстановить окно', applications: 'Приложения',
+    openApplication: 'Открыть приложение', deskReady: 'Рабочий стол готов', applicationMenu: 'приложения',
+    dock: 'Панель приложений', desktopFiles: 'Файлы рабочего стола', openDesktopFile: 'Открыть файл',
+    newDesktopFile: 'Новый файл', homeScreen: 'Главный экран', recentFiles: 'Недавние файлы',
+    noRecentFiles: 'Недавних файлов пока нет', returnHome: 'Вернуться на главный экран', openApps: 'Открытые приложения',
+    showOpenApps: 'Показать открытые приложения', noOpenApps: 'Нет открытых приложений', recentlyUsed: 'Недавно использованные',
+    done: 'Готово', dismissNotification: 'Закрыть уведомление', mobileStatus: 'Строка состояния телефона',
+  },
+}
 
 interface PointerAction {
   appId: string
