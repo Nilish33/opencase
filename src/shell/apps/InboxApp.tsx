@@ -69,7 +69,7 @@ export interface InboxLabels {
   readonly forensicsPlaceholder: string
 }
 
-const LABELS: Readonly<Record<AppLocale, InboxLabels>> = {
+const LABELS_BASE = {
   tr: {
     title: 'Dedektif Ekibi', eyebrow: 'Güvenli ekip alanı', threads: 'Kanallar ve mesajlar', unread: 'Okunmamış',
     noThreads: 'Gelen kutusu boş.', noThreadSelected: 'Okumak için bir yazışma seçin.', replyPlaceholder: 'Yanıtınızı yazın…',
@@ -94,7 +94,14 @@ const LABELS: Readonly<Record<AppLocale, InboxLabels>> = {
     secureWorkspace: (name) => `Secure workspace with ${name}.`, typing: () => 'is typing',
     forensicsPlaceholder: 'Send a message to #forensics',
   },
+} as const
+
+const LABELS: Readonly<Record<AppLocale, InboxLabels>> = {
+  ...LABELS_BASE,
+  ru: { ...LABELS_BASE.en, title: 'Команда КРП', eyebrow: 'Защищённое пространство команды', threads: 'Каналы и сообщения', unread: 'Непрочитанное', noThreads: 'Входящих сообщений нет.', noThreadSelected: 'Выберите переписку для чтения.', replyPlaceholder: 'Напишите ответ…', reply: 'Отправить', sending: 'Отправка…', openAttachment: 'Открыть вложение', imageAttachmentMeta: 'Изображение · Материал проверки', quickPrompts: 'Спросить команду', quickPromptsHint: 'Открытые задачи расследования', ask: 'Спросить', waiting: 'Ожидается ответ', searchWorkspace: 'Поиск по рабочему пространству', searchIn: (workspace: string) => `Поиск: ${workspace}`, mainMenu: 'Главное меню', home: 'Главная', activity: 'Активность', mentions: 'Упоминания', files: 'Файлы', detectiveOnline: 'Детектив в сети', investigationDesk: 'Рабочее место расследования', inbox: 'Входящие', channels: 'Каналы', privateChannel: 'закрытый канал', directMessages: 'Личные сообщения', messages: 'Сообщения', forensicsTeam: 'Экспертная группа', secureWorkspace: (name: string) => `Защищённое пространство: ${name}.`, typing: () => 'печатает', forensicsPlaceholder: 'Сообщение в канал #forensics' },
 }
+
+
 
 const DEFAULT_CHANNELS: Readonly<Record<AppLocale, readonly InboxChannelViewModel[]>> = {
   tr: [
