@@ -114,6 +114,11 @@ const DEFAULT_CHANNELS: Readonly<Record<AppLocale, readonly InboxChannelViewMode
     { id: 'forensics', label: 'forensics', topic: 'Digital and physical evidence reviews' },
     { id: 'closed-work', label: 'closed-work', topic: 'Completed team work' },
   ],
+  ru: [
+    { id: 'case-desk', label: 'центр-дел', topic: 'Активные дела и полевые заметки' },
+    { id: 'forensics', label: 'экспертиза', topic: 'Проверка цифровых и физических доказательств' },
+    { id: 'closed-work', label: 'завершённое', topic: 'Завершённые задачи команды' },
+  ],
 }
 
 function Icon({ src, className = '' }: { readonly src: string; readonly className?: string }) {
