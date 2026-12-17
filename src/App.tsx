@@ -2233,7 +2233,7 @@ function OpeningDesktop({
       mobileBackgroundImage={opencasePhoneWallpaper}
       mobileClockLabel={model.clockLabel}
       mobileInitialView="active-app"
-      brandIcon={{ type: 'image', src: phoneIcon }}
+      brandIcon={{ type: 'image', src: krpStampIcon }}
       startLabel="КРП"
       locale={uiLocale}
       settingsSlot={(
