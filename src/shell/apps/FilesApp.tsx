@@ -64,7 +64,7 @@ export interface FilesLabels {
   readonly assetKinds: Readonly<Record<AuthorizedAssetViewModel['kind'], string>>
 }
 
-const LABELS: Readonly<Record<AppLocale, FilesLabels>> = {
+const LABELS_BASE = {
   tr: {
     title: 'Finder', eyebrow: 'Vaka arşivi', files: 'Kanıtlar', noFiles: 'Bu klasörde henüz kanıt yok.',
     noSearchResults: 'Aramanızla eşleşen bir dosya yok.', selectFile: 'Önizlemek için bir dosya seçin.',
@@ -89,7 +89,14 @@ const LABELS: Readonly<Record<AppLocale, FilesLabels>> = {
     recordActions: 'Record actions', finderSidebar: 'Finder sidebar', noPreview: 'No preview',
     assetKinds: { image: 'Image', audio: 'Audio recording', video: 'Video', document: 'Document', file: 'File' },
   },
+} as const
+
+const LABELS: Readonly<Record<AppLocale, FilesLabels>> = {
+  ...LABELS_BASE,
+  ru: { ...LABELS_BASE.en, title: 'Файлы', eyebrow: 'Архив дела', files: 'Доказательства', noFiles: 'В этой папке пока нет доказательств.', noSearchResults: 'По вашему запросу ничего не найдено.', selectFile: 'Выберите файл для предварительного просмотра.', new: 'Новое', observed: 'Изучено', inspect: 'Запросить проверку', openAsset: 'Открыть', details: 'Сведения о доказательстве', favorites: 'Избранное', locations: 'Места', tags: 'Метки', recents: 'Недавние', caseArchive: 'Архив дела', computer: 'Рабочая станция детектива', search: 'Поиск доказательств', nameColumn: 'Название', kindColumn: 'Тип', receivedColumn: 'Получено', statusColumn: 'Статус', preview: 'Предпросмотр', findings: 'Результаты проверки', information: 'Информация', quickActions: 'Быстрые действия', item: 'элемент', itemCount: (count: number) => `Элементов: ${count}`, detective: 'Детектив', listView: 'Список', recordActions: 'Действия с записью', finderSidebar: 'Боковая панель файлов', noPreview: 'Предпросмотр недоступен', assetKinds: { image: 'Изображение', audio: 'Аудиозапись', video: 'Видео', document: 'Документ', file: 'Файл' } },
 }
+
+
 
 export interface FilesAppProps {
   readonly model: FilesViewModel
