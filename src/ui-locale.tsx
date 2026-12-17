@@ -2,7 +2,7 @@ import { createContext, type ReactNode, useContext, useLayoutEffect } from 'reac
 
 export type AppLocale = 'tr' | 'en' | 'ru'
 
-export const DEFAULT_APP_LOCALE: AppLocale = 'en'
+export const DEFAULT_APP_LOCALE: AppLocale = 'ru'
 
 function supportedLocale(value: string | undefined): AppLocale | undefined {
   const base = value?.trim().split(/[-_]/u, 1)[0]?.toLowerCase()
