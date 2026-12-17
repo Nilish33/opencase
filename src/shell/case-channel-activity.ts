@@ -323,7 +323,7 @@ export function createCaseChannelActivityMessages(
   locale: AppLocale,
   formatTimestamp: (occurredAtMs: number) => string,
 ): readonly InboxMessageViewModel[] {
-  const copy: ActivityCopy = locale === 'tr' ? COPY.tr : COPY.en
+  const copy = (locale === 'tr' ? COPY.tr : COPY.en) as ActivityCopy
   const detectiveName = profileDisplayName.trim() || copy.detective
   const orderedActivity = [...(runtime.activity ?? [])]
     .map((activity, index) => ({ activity, index }))
