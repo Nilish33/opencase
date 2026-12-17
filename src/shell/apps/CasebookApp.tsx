@@ -45,7 +45,7 @@ export interface CasebookLabels {
   readonly leadHint: string
 }
 
-const LABELS_BASE = {
+const LABELS_BASE: Readonly<Record<'tr' | 'en', CasebookLabels>> = {
   tr: {
     title: 'Vaka Notları', eyebrow: 'Vaka Notları', notes: 'Notlar', deductions: 'Çıkarımlar',
     emptyNotes: 'Henüz bir saha notu yok.', emptyDeductions: 'Henüz değerlendirilecek bir çıkarım yok.',
