@@ -21,6 +21,7 @@ import squareStackIcon from 'lucide-static/icons/square-stack.svg'
 import wifiIcon from 'lucide-static/icons/wifi.svg'
 import xIcon from 'lucide-static/icons/x.svg'
 import { clampBounds, moveBounds, resizeBounds } from './geometry'
+import type { AppLocale } from '../ui-locale'
 import type { ResizeDirection } from './geometry'
 import type {
   DesktopBounds,
