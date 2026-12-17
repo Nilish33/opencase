@@ -49,14 +49,14 @@ describe('UiLocaleProvider', () => {
     expect(detectBrowserLocale(['  en_US  '])).toBe('en')
   })
 
-  it('falls back to English when no browser language is supported', () => {
-    expect(detectBrowserLocale([])).toBe('en')
-    expect(detectBrowserLocale(['fr-FR', 'de-DE', 'not a tag'])).toBe('en')
+  it('falls back to Russian when no browser language is supported', () => {
+    expect(detectBrowserLocale([])).toBe('ru')
+    expect(detectBrowserLocale(['fr-FR', 'de-DE', 'not a tag'])).toBe('ru')
 
     vi.stubGlobal('navigator', Object.defineProperty({}, 'languages', {
       get: () => { throw new Error('Browser language access is blocked.') },
     }))
-    expect(detectBrowserLocale()).toBe('en')
+    expect(detectBrowserLocale()).toBe('ru')
   })
 
   it('uses navigator.language when the ordered browser list is unavailable', () => {
