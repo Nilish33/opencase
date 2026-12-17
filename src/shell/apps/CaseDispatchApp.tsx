@@ -21,7 +21,7 @@ export interface CaseDispatchAppProps {
   readonly onSubmit?: (affordanceId: string) => void
 }
 
-const COPY = {
+const COPY_BASE = {
   tr: {
     title: 'Dosya İşlemleri', approvalAndSubmission: 'Onay ve gönderim', secureWorkspace: 'Güvenli çalışma alanı',
     file: 'DOSYA', operations: 'İŞLEMLERİ', fileInfo: 'Dosya bilgisi', fileNumber: 'Dosya numarası', newFile: 'Yeni dosya',
@@ -67,6 +67,8 @@ const COPY = {
     normalEyebrow: 'Case operation', normalConsequence: 'Operation details are shown on the review screen.', normalImpact: 'Saved to the case file',
   },
 } as const satisfies Readonly<Record<AppLocale, object>>
+
+const COPY = { ...COPY_BASE, ru: { ...COPY_BASE.en, title: 'Распоряжения', approvalAndSubmission: 'Согласование и отправка', secureWorkspace: 'Защищённое рабочее пространство', file: 'ДЕЛО', operations: 'ОПЕРАЦИИ', fileInfo: 'Сведения о деле', fileNumber: 'Номер дела', newFile: 'Новое дело', fileUnit: 'Отдел дел', fileSections: 'Разделы дела', pendingOperations: 'Ожидающие действия', evidenceSummary: 'Сводка доказательств', evidenceCount: (count: number) => `Доказательств: ${count}`, submissionHistory: 'История отправки', fileStatus: 'Статус дела', pendingApproval: 'ОЖИДАЕТ СОГЛАСОВАНИЯ', approvalDocument: 'Документ согласования и отправки', number: 'Номер', record: 'Запись', notRecorded: 'Пока не зарегистрировано', status: 'Статус', subject: 'Тема', eventAndAssessment: 'Событие и оценка', caseSummary: 'Краткое содержание дела', evidenceIndex: 'Реестр доказательств и оценок', reviewStatus: 'Статус проверки доказательств', attachmentsCaption: 'Приложения и материалы', order: 'Порядок', source: 'Источник', indexed: 'В реестре', evidenceRecords: 'Записи доказательств', submissionInfo: 'Сведения об отправке' } } as const satisfies Readonly<Record<AppLocale, object>>
 
 type CaseDispatchCopy = (typeof COPY)[AppLocale]
 
