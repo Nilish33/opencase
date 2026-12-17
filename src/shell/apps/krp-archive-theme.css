@@ -134,3 +134,152 @@
   outline: 2px solid var(--krp-brass);
   outline-offset: 2px;
 }
+
+
+/* KRP device shells — archival workstation and field terminal */
+
+/* Desktop workstation */
+.detective-desktop {
+  --desk-brass: #B08A4A;
+  --desk-brass-bright: #E3C98F;
+  --desk-ink: #1E2724;
+  background-color: #142B26;
+  color: #F4EFE3;
+}
+
+.detective-desktop::before {
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(176, 138, 74, 0.13), transparent 38%),
+    linear-gradient(135deg, rgba(20, 43, 38, 0.2), rgba(8, 22, 19, 0.56));
+}
+
+.detective-menubar {
+  border-color: rgba(227, 201, 143, 0.24);
+  background: linear-gradient(180deg, rgba(31, 61, 54, 0.94), rgba(20, 43, 38, 0.96));
+  color: #F4EFE3;
+}
+
+.detective-menubar__launcher > span {
+  border-color: rgba(227, 201, 143, 0.38);
+  background: linear-gradient(145deg, #B08A4A, #765B30);
+}
+
+.detective-menubar__status {
+  color: rgba(244, 239, 227, 0.78);
+}
+
+.detective-window {
+  border-color: rgba(176, 138, 74, 0.38);
+  background: #FBF8F0;
+  color: #1E2724;
+  box-shadow: 0 24px 64px rgba(4, 17, 13, 0.48), 0 0 0 1px rgba(20, 43, 38, 0.42);
+}
+
+.detective-window__titlebar {
+  border-bottom-color: rgba(30, 39, 36, 0.14);
+  background: linear-gradient(180deg, #FBF8F0, #EDE6D7);
+  color: #1E2724;
+}
+
+.detective-window__identity strong {
+  color: #1E2724;
+}
+
+.detective-window__body {
+  background: #FBF8F0;
+}
+
+/* Mobile field terminal */
+.detective-mobile-shell {
+  background-color: #142B26;
+  background-image:
+    radial-gradient(circle at 85% 12%, rgba(176, 138, 74, 0.2), transparent 34%),
+    linear-gradient(155deg, #29483F 0%, #142B26 56%, #0C1C18 100%);
+  color: #F4EFE3;
+  font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.detective-mobile-shell::before {
+  background:
+    linear-gradient(180deg, rgba(9, 24, 19, 0.12), rgba(9, 24, 19, 0.36)),
+    radial-gradient(circle at 18% 9%, rgba(227, 201, 143, 0.13), transparent 32%);
+}
+
+.detective-mobile-shell__identity {
+  border-color: rgba(227, 201, 143, 0.34);
+  border-radius: 14px;
+  background: rgba(20, 43, 38, 0.72);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.09), 0 12px 30px rgba(0, 7, 5, 0.2);
+}
+
+.detective-mobile-shell__brand-icon {
+  border: 1px solid rgba(30, 39, 36, 0.2);
+  border-radius: 9px;
+  background: linear-gradient(145deg, #E3C98F, #B08A4A);
+}
+
+.detective-mobile-shell__identity strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.detective-mobile-shell__identity small {
+  color: rgba(244, 239, 227, 0.68);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.detective-mobile-shell__recent {
+  border-color: rgba(176, 138, 74, 0.28);
+  border-radius: 14px;
+  background: rgba(251, 248, 240, 0.96);
+  color: #1E2724;
+}
+
+.detective-mobile-shell__recent > header strong {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.detective-mobile-shell__app-icon {
+  border-color: rgba(227, 201, 143, 0.3);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #E3C98F, #B08A4A);
+}
+
+.detective-mobile-shell__dock {
+  border-color: rgba(227, 201, 143, 0.34);
+  border-radius: 17px;
+  background: rgba(20, 43, 38, 0.72);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1), 0 12px 30px rgba(0, 7, 5, 0.26);
+}
+
+.detective-mobile-shell__application-controls {
+  border-bottom-color: rgba(176, 138, 74, 0.24);
+  background: rgba(251, 248, 240, 0.94);
+}
+
+.detective-mobile-shell__application-controls strong {
+  color: #1E2724;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 600;
+}
+
+.detective-mobile-shell__application-controls button {
+  color: #1F3D36;
+}
+
+.detective-mobile-shell__app-layer {
+  background: #F4EFE3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detective-mobile-shell *,
+  .detective-desktop * {
+    scroll-behavior: auto !important;
+  }
+}
