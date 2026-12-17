@@ -47,7 +47,7 @@ const desktopFiles: DesktopItemDefinition[] = [
 describe('DesktopShell Russian locale', () => {
   it('renders Russian controls in the desktop shell', () => {
     const html = renderToStaticMarkup(
-      <DesktopShell locale="ru" apps={floatingDockApps} />,
+      <DesktopShell locale="ru" apps={floatingDockApps} settingsSlot={<span>Параметры</span>} />,
     )
 
     expect(html).toContain('строка меню')
