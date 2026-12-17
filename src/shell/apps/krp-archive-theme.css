@@ -1,550 +1,349 @@
-
-/* KRP — shared archival visual theme */
-
-:root {
-  --krp-paper: #F4EFE3;
-  --krp-surface: #FBF8F0;
-  --krp-secondary: #E6DFCE;
-  --krp-ink: #1E2724;
-  --krp-muted: #5F6962;
-  --krp-green: #1F3D36;
-  --krp-green-deep: #142B26;
-  --krp-brass: #B08A4A;
-  --krp-brass-light: #E3C98F;
-  --krp-signal: #8E2F2A;
-  --krp-success: #2F7A63;
-  --krp-warning: #8A6420;
+/*
+ * KRP visual system — archival form
+ * Shared visual language for the investigative workspaces.
+ * The desktop and phone shells are intentionally left untouched.
+ */
+.casebook-app,
+.case-dispatch-app,
+.finder-app,
+.inbox-workspace,
+.safari-app,
+.case-board-app {
+  --krp-paper: #f4efe3;
+  --krp-paper-raised: #fbf8f0;
+  --krp-paper-muted: #e6dfce;
+  --krp-ink: #1e2724;
+  --krp-ink-soft: #46524c;
+  --krp-muted: #5f6962;
+  --krp-green: #1f3d36;
+  --krp-green-deep: #142b26;
+  --krp-green-soft: #e4ece5;
+  --krp-brass: #b08a4a;
+  --krp-brass-light: #e3c98f;
+  --krp-red: #8e2f2a;
+  --krp-line: rgba(30, 39, 36, .16);
+  --krp-line-soft: rgba(30, 39, 36, .09);
+  --krp-shadow: 0 12px 30px rgba(27, 35, 30, .08);
 }
 
-/* Casebook */
+/* Case notes */
 .casebook-app {
   --casebook-accent: var(--krp-brass);
-  --casebook-accent-soft: var(--krp-brass-light);
-  --casebook-line: rgba(30, 39, 36, 0.15);
-  --casebook-secondary: #46524C;
-  --casebook-sidebar: var(--krp-secondary);
-  background: var(--krp-paper);
+  --casebook-accent-soft: #f3ead4;
+  --casebook-line: var(--krp-line);
+  --casebook-secondary: var(--krp-muted);
+  --casebook-sidebar: #eae3d5;
+  background: var(--krp-paper-raised);
   color: var(--krp-ink);
 }
-
 .casebook-app > .detective-app__header {
-  background: var(--krp-surface);
-  border-bottom-color: var(--casebook-line);
-}
-
-.casebook-app .casebook-app__layout {
+  border-bottom-color: var(--krp-line);
   background: var(--krp-paper);
+  box-shadow: none;
+  backdrop-filter: none;
 }
-
-.casebook-app .casebook-sidebar {
-  background: var(--krp-secondary);
+.casebook-app .detective-app__heading p,
+.casebook-app .casebook-page > header p { color: #80622f; }
+.casebook-app .detective-app__heading h2 { color: var(--krp-ink); }
+.casebook-app .detective-stamp {
+  border: 1px solid rgba(176, 138, 74, .36);
+  border-radius: 3px;
+  background: #f2ead8;
+  color: #6d552d;
+  font-family: var(--font-mono);
+  letter-spacing: .06em;
 }
+.casebook-app .casebook-app__layout,
+.casebook-app .casebook-page,
+.casebook-app .casebook-editor { background: var(--krp-paper-raised); }
+.casebook-app .casebook-sidebar { background: #ece5d7; }
+.casebook-app .detective-index li > button.is-active {
+  background: #e9dcc0;
+  box-shadow: inset 3px 0 var(--krp-brass);
+}
+.casebook-app .detective-index li > button.is-active > span:first-child,
+.casebook-app .detective-index li > button.is-active small { color: #5e4a2a; }
+.casebook-app .casebook-page > header { border-bottom-color: var(--krp-line); }
+.casebook-app .casebook-page > header h3 { color: var(--krp-ink); }
+.casebook-app .casebook-page__body { color: #343c36; }
+.casebook-app .casebook-page__findings li {
+  background: var(--krp-green-soft);
+  color: #23463b;
+}
+.casebook-app .detective-chip {
+  border-color: rgba(176, 138, 74, .34);
+  background: #f5eedf;
+  color: #6b5229;
+}
+.casebook-app .casebook-leads { background: #f0eadf; }
+.casebook-app .casebook-leads__icon { background: var(--krp-green); }
 
-/* Case dispatch */
+/* Official file and decisions */
 .case-dispatch-app {
-  --dispatch-navy: var(--krp-green);
+  --dispatch-navy: var(--krp-green-deep);
   --dispatch-navy-deep: var(--krp-green-deep);
-  --dispatch-blue: #526B60;
-  --dispatch-blue-soft: var(--krp-secondary);
-  --dispatch-paper: var(--krp-surface);
-  --dispatch-canvas: var(--krp-paper);
+  --dispatch-blue: #536b5e;
+  --dispatch-blue-soft: #e4ece5;
+  --dispatch-paper: var(--krp-paper-raised);
+  --dispatch-canvas: var(--krp-paper-muted);
   --dispatch-ink: var(--krp-ink);
   --dispatch-muted: var(--krp-muted);
-  --dispatch-line: #D1C8B6;
-  --dispatch-red: var(--krp-signal);
-  --dispatch-amber: var(--krp-warning);
-  --dispatch-green: var(--krp-success);
-  background: var(--krp-paper);
+  --dispatch-line: #d7cebd;
+  --dispatch-red: var(--krp-red);
+  --dispatch-amber: #8a6420;
+  --dispatch-green: #2f7a63;
   color: var(--krp-ink);
 }
-
-.case-dispatch .case-dispatch__rail {
-  background: var(--krp-secondary);
-  border-right-color: #D1C8B6;
+.case-dispatch-app > .detective-app__header {
+  border-bottom-color: var(--krp-line);
+  background: var(--krp-paper);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.case-dispatch-app .detective-app__heading h2 { color: var(--krp-ink); }
+.case-dispatch-app__secure {
+  border-color: rgba(31, 61, 54, .2);
+  border-radius: 3px;
+  background: var(--krp-green-soft);
+  color: var(--krp-green);
+}
+.case-dispatch__rail {
+  border-right-color: var(--krp-line);
+  background: #ece5d7;
+  box-shadow: none;
+}
+.case-dispatch__identity > span {
+  border-radius: 3px;
+  background: var(--krp-green);
+  box-shadow: none;
+}
+.case-dispatch__case-card {
+  border-color: var(--krp-line);
+  border-radius: 4px;
+  background: var(--krp-paper-raised);
+  box-shadow: none;
+}
+.case-dispatch__document {
+  border-color: #d9cfbb;
+  background: var(--krp-paper-raised);
+  box-shadow: 0 8px 25px rgba(35, 40, 32, .07);
+}
+.case-dispatch__document-mark { color: var(--krp-green); }
+.case-dispatch__filing {
+  border-color: var(--krp-line);
+  border-radius: 4px;
+  background: var(--krp-paper-raised);
+}
+.case-dispatch__filing:hover,
+.case-dispatch__filing:focus-visible {
+  border-color: rgba(176, 138, 74, .6);
+  background: #f6f0e4;
 }
 
-/* Evidence files */
+/* Evidence archive */
 .finder-app {
   --finder-blue: var(--krp-green);
-  --finder-blue-soft: rgba(31, 61, 54, 0.12);
-  --finder-canvas: var(--krp-paper);
-  --finder-sidebar: var(--krp-secondary);
-  --finder-panel: var(--krp-surface);
-  --finder-line: rgba(30, 39, 36, 0.15);
+  --finder-blue-soft: rgba(31, 61, 54, .12);
+  --finder-canvas: var(--krp-paper-muted);
+  --finder-sidebar: #e9e2d4;
+  --finder-panel: var(--krp-paper-raised);
+  --finder-line: var(--krp-line);
   --finder-text: var(--krp-ink);
   --finder-muted: var(--krp-muted);
-  --finder-red: var(--krp-signal);
-  --finder-green: var(--krp-success);
+  --finder-red: var(--krp-red);
+  --finder-green: #2f7a63;
+  background: var(--krp-paper-muted);
+  color: var(--krp-ink);
 }
+.finder-app__chrome {
+  border-bottom-color: var(--krp-line);
+  background: var(--krp-paper);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.finder-toolbar__location strong { color: var(--krp-ink); }
+.finder-view-switcher { border-color: var(--krp-line); border-radius: 4px; }
+.finder-view-switcher > span.is-active { background: var(--krp-green-soft); box-shadow: none; }
+.finder-search input {
+  border-color: var(--krp-line);
+  border-radius: 4px;
+  background: var(--krp-paper-raised);
+  box-shadow: none;
+}
+.finder-sidebar { background: #e9e2d4; }
+.finder-sidebar__location.is-current {
+  border-radius: 3px;
+  background: #dce5dc;
+  color: var(--krp-green-deep);
+}
+.finder-file-list__columns { background: #eee8dc; color: var(--krp-muted); }
+.finder-file-list__name strong { color: var(--krp-ink); }
+.finder-file-list__kind,
+.finder-file-list__received { color: var(--krp-muted); }
+.finder-inspector { background: var(--krp-paper); border-left-color: var(--krp-line); }
+.finder-inspector__header { border-bottom-color: var(--krp-line); }
 
 /* Internal correspondence */
 .inbox-workspace {
-  --workspace-aubergine: var(--krp-green);
-  --workspace-aubergine-deep: var(--krp-green-deep);
-  --workspace-sidebar: #29483F;
-  --workspace-sidebar-active: #8A6B37;
+  --workspace-aubergine: var(--krp-green-deep);
+  --workspace-aubergine-deep: #10231f;
+  --workspace-sidebar: #1f3d36;
+  --workspace-sidebar-active: #426c5d;
   --workspace-ink: var(--krp-ink);
   --workspace-muted: var(--krp-muted);
-  --workspace-line: #D1C8B6;
-  --workspace-hover: #F4EFE3;
-  background: var(--krp-surface);
+  --workspace-line: var(--krp-line);
+  --workspace-hover: #f1ecdf;
+  background: var(--krp-paper-raised);
+  color: var(--krp-ink);
 }
-
-.inbox-workspace .workspace-topbar {
+.workspace-topbar {
   background: var(--krp-green-deep);
+  box-shadow: inset 0 -1px rgba(0, 0, 0, .24);
+}
+.workspace-rail,
+.workspace-sidebar { background: var(--krp-green); }
+.workspace-rail__item.is-active { background: rgba(255, 255, 255, .17); }
+.workspace-sidebar__header,
+.workspace-conversation__header { border-bottom-color: var(--krp-line); }
+.workspace-conversation { background: var(--krp-paper-raised); }
+.workspace-quick-prompt {
+  border-color: rgba(31, 61, 54, .18);
+  background: #f4f0e6;
+}
+.workspace-quick-prompt__action { color: var(--krp-green); }
+.workspace-composer__field {
+  border-color: rgba(31, 61, 54, .28);
+  background: #fffdf8;
+}
+.workspace-composer__field:focus-within {
+  border-color: var(--krp-green);
+  box-shadow: 0 0 0 3px rgba(31, 61, 54, .12);
 }
 
-/* Web research */
+/* Research browser */
 .safari-app {
-  --safari-bg: var(--krp-paper);
-  --safari-bar: #E6DFCE;
-  --safari-field: var(--krp-surface);
-  --safari-line: rgba(30, 39, 36, 0.16);
-  --safari-line-soft: rgba(30, 39, 36, 0.09);
+  --safari-bg: var(--krp-paper-raised);
+  --safari-bar: var(--krp-paper);
+  --safari-field: #fffdf8;
+  --safari-line: var(--krp-line);
+  --safari-line-soft: var(--krp-line-soft);
   --safari-text: var(--krp-ink);
   --safari-muted: var(--krp-muted);
   --safari-blue: var(--krp-green);
-  --safari-blue-soft: rgba(31, 61, 54, 0.1);
+  --safari-blue-soft: var(--krp-green-soft);
+  color: var(--krp-ink);
 }
+.safari-chrome {
+  border-bottom-color: var(--krp-line);
+  background: var(--krp-paper);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.safari-tab {
+  border-color: var(--krp-line);
+  border-bottom-color: var(--krp-paper-raised);
+  border-radius: 4px 4px 0 0;
+  background: #eee8dc;
+}
+.safari-address {
+  border-color: var(--krp-line);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.safari-address:focus-within {
+  border-color: rgba(31, 61, 54, .55);
+  box-shadow: 0 0 0 3px rgba(31, 61, 54, .12);
+}
+.safari-start-page__hero,
+.safari-search-header { color: var(--krp-green-deep); }
+.safari-start-page__compass,
+.safari-search-logo { color: var(--krp-green); }
 
-/* Investigation board */
+/* Board: paper-backed investigation wall */
 .case-board-app {
   --board-ink: var(--krp-ink);
-  --board-paper: var(--krp-paper);
-  background: #192D27;
+  --board-paper: #eee5d4;
+  background: var(--krp-paper-muted);
+  color: var(--krp-ink);
 }
-
-.case-board-app .case-board-toolbar {
-  background: var(--krp-green-deep);
-  border-bottom-color: rgba(227, 201, 143, 0.2);
-}
-
-.case-board-app .case-board-toolbar__mark {
-  border-color: rgba(227, 201, 143, 0.35);
-  background: var(--krp-green);
-}
-
-/* Consistent keyboard focus */
-.casebook-app button:focus-visible,
-.case-dispatch-app button:focus-visible,
-.finder-app button:focus-visible,
-.inbox-workspace button:focus-visible,
-.safari-app button:focus-visible,
-.case-board-app button:focus-visible {
-  outline: 2px solid var(--krp-brass);
-  outline-offset: 2px;
-}
-
-
-/* KRP device shells — archival workstation and field terminal */
-
-/* Desktop workstation */
-.detective-desktop {
-  --desk-brass: #B08A4A;
-  --desk-brass-bright: #E3C98F;
-  --desk-ink: #1E2724;
-  background-color: #142B26;
-  color: #F4EFE3;
-}
-
-.detective-desktop::before {
-  background:
-    radial-gradient(ellipse at 18% 12%, rgba(176, 138, 74, 0.13), transparent 38%),
-    linear-gradient(135deg, rgba(20, 43, 38, 0.2), rgba(8, 22, 19, 0.56));
-}
-
-.detective-menubar {
-  border-color: rgba(227, 201, 143, 0.24);
-  background: linear-gradient(180deg, rgba(31, 61, 54, 0.94), rgba(20, 43, 38, 0.96));
-  color: #F4EFE3;
-}
-
-.detective-menubar__launcher > span {
-  border-color: rgba(227, 201, 143, 0.38);
-  background: linear-gradient(145deg, #B08A4A, #765B30);
-}
-
-.detective-menubar__status {
-  color: rgba(244, 239, 227, 0.78);
-}
-
-.detective-window {
-  border-color: rgba(176, 138, 74, 0.38);
-  background: #FBF8F0;
-  color: #1E2724;
-  box-shadow: 0 24px 64px rgba(4, 17, 13, 0.48), 0 0 0 1px rgba(20, 43, 38, 0.42);
-}
-
-.detective-window__titlebar {
-  border-bottom-color: rgba(30, 39, 36, 0.14);
-  background: linear-gradient(180deg, #FBF8F0, #EDE6D7);
-  color: #1E2724;
-}
-
-.detective-window__identity strong {
-  color: #1E2724;
-}
-
-.detective-window__body {
-  background: #FBF8F0;
-}
-
-/* Mobile field terminal */
-.detective-mobile-shell {
-  background-color: #142B26;
-  background-image:
-    radial-gradient(circle at 85% 12%, rgba(176, 138, 74, 0.2), transparent 34%),
-    linear-gradient(155deg, #29483F 0%, #142B26 56%, #0C1C18 100%);
-  color: #F4EFE3;
-  font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-.detective-mobile-shell::before {
-  background:
-    linear-gradient(180deg, rgba(9, 24, 19, 0.12), rgba(9, 24, 19, 0.36)),
-    radial-gradient(circle at 18% 9%, rgba(227, 201, 143, 0.13), transparent 32%);
-}
-
-.detective-mobile-shell__identity {
-  border-color: rgba(227, 201, 143, 0.34);
-  border-radius: 14px;
-  background: rgba(20, 43, 38, 0.72);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.09), 0 12px 30px rgba(0, 7, 5, 0.2);
-}
-
-.detective-mobile-shell__brand-icon {
-  border: 1px solid rgba(30, 39, 36, 0.2);
-  border-radius: 9px;
-  background: linear-gradient(145deg, #E3C98F, #B08A4A);
-}
-
-.detective-mobile-shell__identity strong {
-  font-family: "Newsreader", Georgia, serif;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.detective-mobile-shell__identity small {
-  color: rgba(244, 239, 227, 0.68);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.64rem;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-}
-
-.detective-mobile-shell__recent {
-  border-color: rgba(176, 138, 74, 0.28);
-  border-radius: 14px;
-  background: rgba(251, 248, 240, 0.96);
-  color: #1E2724;
-}
-
-.detective-mobile-shell__recent > header strong {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 1.08rem;
-  font-weight: 600;
-}
-
-.detective-mobile-shell__app-icon {
-  border-color: rgba(227, 201, 143, 0.3);
-  border-radius: 13px;
-  background: linear-gradient(145deg, #E3C98F, #B08A4A);
-}
-
-.detective-mobile-shell__dock {
-  border-color: rgba(227, 201, 143, 0.34);
-  border-radius: 17px;
-  background: rgba(20, 43, 38, 0.72);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1), 0 12px 30px rgba(0, 7, 5, 0.26);
-}
-
-.detective-mobile-shell__application-controls {
-  border-bottom-color: rgba(176, 138, 74, 0.24);
-  background: rgba(251, 248, 240, 0.94);
-}
-
-.detective-mobile-shell__application-controls strong {
-  color: #1E2724;
-  font-family: "Newsreader", Georgia, serif;
-  font-weight: 600;
-}
-
-.detective-mobile-shell__application-controls button {
-  color: #1F3D36;
-}
-
-.detective-mobile-shell__app-layer {
-  background: #F4EFE3;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .detective-mobile-shell *,
-  .detective-desktop * {
-    scroll-behavior: auto !important;
-  }
-}
-
-
-/* KRP application surfaces — shared archival language */
-.detective-desktop {
-  --desk-system-accent: #B08A4A;
-  --desk-window-edge: rgba(31, 61, 54, 0.22);
-  --desk-window-edge-active: rgba(176, 138, 74, 0.62);
-  --desk-window-title-top: #F7F1E5;
-  --desk-window-title-bottom: #E8DFCE;
-}
-
-.detective-mobile-shell {
-  --mobile-accent: #E3C98F;
-  --mobile-safe-accent: #B08A4A;
-}
-
-.casebook-app .detective-index li > button.is-active {
-  border-color: rgba(176, 138, 74, 0.42);
-  background: rgba(31, 61, 54, 0.1);
-  box-shadow: inset 3px 0 #B08A4A;
-  color: #1F3D36;
-}
-
-.casebook-app .casebook-page > header {
-  border-bottom-color: rgba(30, 39, 36, 0.16);
-}
-
-.casebook-app .casebook-page > header h3,
-.casebook-app .casebook-leads > header strong,
-.casebook-contact-actions > header strong {
-  color: #1E2724;
-  font-family: var(--font-editorial, Georgia, serif);
-}
-
-.casebook-app .casebook-leads button,
-.casebook-contact-actions li > button {
-  border-color: rgba(30, 39, 36, 0.14);
-  background: rgba(251, 248, 240, 0.92);
-}
-
-.casebook-app .casebook-leads button:not(:disabled):hover,
-.casebook-contact-actions li > button:not(:disabled):hover {
-  border-color: rgba(176, 138, 74, 0.56);
-  background: #F4EFE3;
-}
-
-.case-dispatch-app > .detective-app__header {
-  background: rgba(251, 248, 240, 0.96);
-  border-bottom-color: rgba(30, 39, 36, 0.16);
-}
-
-.case-dispatch__case-card,
-.case-dispatch__summary,
-.case-dispatch__evidence,
-.case-dispatch__routing,
-.case-dispatch__filings {
-  border-color: rgba(30, 39, 36, 0.14);
-  background-color: #FBF8F0;
-}
-
-.case-dispatch__case-card strong,
-.case-dispatch__status strong {
-  color: #1E2724;
-}
-
-.case-dispatch__document-heading span,
-.case-dispatch__summary small,
-.case-dispatch__evidence header small,
-.case-dispatch__routing header small,
-.case-dispatch__filings header small {
-  color: #5F6962;
-  font-family: var(--font-mono, monospace);
-  letter-spacing: 0.06em;
-}
-
-.finder-app__chrome {
-  border-bottom-color: rgba(30, 39, 36, 0.16);
-  background: rgba(230, 223, 206, 0.96);
-}
-
-.finder-toolbar {
-  background: transparent;
-}
-
-.finder-file-list__columns {
-  background: #E6DFCE;
-  color: #46524C;
-}
-
-.finder-file-list li > button.is-active {
-  background: #1F3D36;
-  color: #FBF8F0;
-}
-
-.finder-file-list li > button.is-active .finder-file-list__kind,
-.finder-file-list li > button.is-active .finder-file-list__received,
-.finder-file-list li > button.is-active .finder-status {
-  color: rgba(251, 248, 240, 0.82);
-}
-
-.finder-inspector__header {
-  border-bottom-color: rgba(30, 39, 36, 0.14);
-  background: #FBF8F0;
-}
-
-.workspace-topbar {
-  background: linear-gradient(180deg, #29483F, #142B26);
-}
-
-.workspace-rail {
-  background: #142B26;
-}
-
-.workspace-rail__item.is-active {
-  border-left-color: #E3C98F;
-  background: rgba(227, 201, 143, 0.14);
-}
-
-.workspace-sidebar {
-  background: #29483F;
-}
-
-.workspace-channel-group li > button:hover,
-.workspace-nav-row:hover {
-  background: rgba(227, 201, 143, 0.12);
-}
-
-.workspace-channel-group li > button[aria-current="page"],
-.workspace-channel-group li > button.is-active {
-  background: rgba(227, 201, 143, 0.18);
-  color: #FFF9EA;
-}
-
-.workspace-composer {
-  border-top-color: rgba(176, 138, 74, 0.28);
-}
-
-.workspace-composer textarea:focus,
-.workspace-composer__field:focus-within {
-  border-color: rgba(176, 138, 74, 0.7);
-  box-shadow: 0 0 0 3px rgba(176, 138, 74, 0.12);
-}
-
-.safari-chrome {
-  border-bottom-color: rgba(30, 39, 36, 0.16);
-  background: linear-gradient(180deg, #F4EFE3, #E6DFCE);
-}
-
-.safari-address input {
-  border-color: rgba(30, 39, 36, 0.15);
-  background: #FBF8F0;
-}
-
-.safari-search-header h1,
-.safari-article > header h1 {
-  color: #1E2724;
-  font-family: var(--font-editorial, Georgia, serif);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-
-.safari-start-suggestions button:not(:disabled):hover {
-  border-color: rgba(176, 138, 74, 0.54);
-  background: #F4EFE3;
-}
-
 .case-board-toolbar {
-  border-bottom-color: rgba(227, 201, 143, 0.22);
-  background: linear-gradient(180deg, #29483F, #142B26);
+  border-bottom-color: var(--krp-line);
+  background: var(--krp-paper);
+  box-shadow: 0 3px 12px rgba(27, 35, 30, .06);
 }
-
 .case-board-toolbar__mark {
-  border-color: rgba(227, 201, 143, 0.48);
-  border-radius: 5px;
-  background: linear-gradient(145deg, #E3C98F, #B08A4A);
+  border-color: rgba(176, 138, 74, .4);
+  border-radius: 4px;
+  background: var(--krp-green);
+  box-shadow: none;
 }
-
-.case-board-toolbar__mark img {
-  filter: brightness(0) saturate(100%) invert(15%) sepia(13%) saturate(1000%) hue-rotate(108deg) brightness(90%);
+.case-board-toolbar__title small { color: #78613a; }
+.case-board-toolbar__title strong { color: var(--krp-green-deep); }
+.case-board-toolbar > p { color: var(--krp-muted); }
+.case-board-toolbar__counts > span,
+.case-board-toolbar__counts > button {
+  border-color: var(--krp-line);
+  border-radius: 4px;
+  background: #eee8dc;
+  color: var(--krp-ink-soft);
 }
-
+.case-board-toolbar__counts > span.has-connections {
+  border-color: rgba(142, 47, 42, .32);
+  color: var(--krp-red);
+}
+.case-board-toolbar__counts img { filter: none; opacity: .8; }
+.case-board-toolbar__counts > button { color: var(--krp-green); }
+.case-board-scroll {
+  background:
+    linear-gradient(rgba(31, 61, 54, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 61, 54, .035) 1px, transparent 1px),
+    #e8dfcf;
+  background-size: 24px 24px;
+}
+.case-board-frame {
+  border-color: #c9b99a;
+  border-radius: 3px;
+  background: #f0e7d6;
+  box-shadow: 0 8px 24px rgba(47, 42, 31, .12);
+}
+.case-board-stage { background: #f0e7d6; }
 .case-board-card {
-  border-color: rgba(176, 138, 74, 0.42);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(227, 201, 143, 0.08);
+  border-color: rgba(80, 68, 47, .24);
+  background: #fffaf0;
+  box-shadow: 0 5px 12px rgba(38, 34, 26, .12);
 }
-
-.case-board-card__caption {
-  border-top-color: rgba(30, 39, 36, 0.14);
-  background: #FBF8F0;
-  color: #1E2724;
+.case-board-card__caption { color: var(--krp-ink); }
+.case-board-card__caption span { color: var(--krp-muted); }
+.case-board-person__portrait {
+  border-color: rgba(176, 138, 74, .5);
+  background: #e8dcc5;
+  color: var(--krp-green);
 }
+.case-board-tack > span { background: var(--krp-brass); }
 
-.case-board-card__caption strong {
-  color: #1E2724;
-  font-family: var(--font-editorial, Georgia, serif);
-}
-
-.casebook-app :is(input, textarea, select):focus-visible,
-.case-dispatch-app :is(input, textarea, select):focus-visible,
-.finder-app :is(input, textarea, select):focus-visible,
-.inbox-workspace :is(input, textarea, select):focus-visible,
-.safari-app :is(input, textarea, select):focus-visible {
-  outline: 2px solid #B08A4A;
-  outline-offset: 2px;
-}
-
+/* Consistent keyboard focus and low-motion behavior */
 .casebook-app button:focus-visible,
 .case-dispatch-app button:focus-visible,
 .finder-app button:focus-visible,
 .inbox-workspace button:focus-visible,
 .safari-app button:focus-visible,
-.case-board-app button:focus-visible {
-  outline-color: #B08A4A;
+.case-board-app button:focus-visible,
+.finder-app input:focus-visible,
+.safari-app input:focus-visible,
+.inbox-workspace textarea:focus-visible {
+  outline: 2px solid rgba(31, 61, 54, .58);
+  outline-offset: 2px;
 }
-
-@media (max-width: 760px) {
-  .detective-mobile-shell .casebook-app .casebook-page > header h3,
-  .detective-mobile-shell .safari-article > header h1 {
-    font-size: clamp(1.25rem, 5vw, 1.65rem);
+@media (prefers-reduced-motion: reduce) {
+  .casebook-app *,
+  .case-dispatch-app *,
+  .finder-app *,
+  .inbox-workspace *,
+  .safari-app *,
+  .case-board-app * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
   }
-
-  .detective-mobile-shell .case-dispatch__filings,
-  .detective-mobile-shell .case-dispatch__summary,
-  .detective-mobile-shell .case-dispatch__evidence,
-  .detective-mobile-shell .case-dispatch__routing {
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(30, 39, 36, 0.05);
-  }
-}
-
-
-/* KRP stamp asset sizing in shell chrome */
-.detective-mobile-shell__brand-icon {
-  background: #F4EFE3;
-  box-shadow: inset 0 0 0 1px rgba(31, 61, 54, 0.18), 0 5px 12px rgba(0, 0, 0, 0.2);
-}
-
-.detective-mobile-shell__brand-icon img {
-  width: 42px;
-  height: 42px;
-}
-
-.detective-menubar__launcher > span {
-  width: 27px;
-  height: 27px;
-  border-radius: 5px;
-  background: #F4EFE3;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
-}
-
-.detective-menubar__launcher > span img {
-  width: 25px;
-  height: 25px;
-  object-fit: contain;
-}
-
-.detective-app-menu > header > span {
-  background: #F4EFE3;
-}
-
-.detective-app-menu > header > span img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
 }
