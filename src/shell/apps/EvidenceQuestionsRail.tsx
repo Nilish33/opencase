@@ -15,7 +15,7 @@ export interface EvidenceQuestionsLabels {
   readonly noQuestions: string
 }
 
-const LABELS_BASE = {
+const LABELS_BASE: Readonly<Record<'tr' | 'en', EvidenceQuestionsLabels>> = {
   tr: {
     evidence: 'Kanıt',
     questions: 'Sorular',
