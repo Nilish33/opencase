@@ -179,7 +179,7 @@ const COPY = {
       (label: string) => `still open: “${label}”, maybe take a look 👀`,
     ],
   },
-} as const
+}
 
 type ActivityCopy = typeof COPY.en
 
