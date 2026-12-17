@@ -8,7 +8,7 @@ type CompletedAffordance = PublicCaseRuntimeState['completedAffordances'][number
 interface OfficeMember {
   readonly name: string
   readonly avatarLabel: string
-  readonly role: Readonly<Record<AppLocale, string>>
+  readonly role: Readonly<{ tr: string; en: string }>
 }
 
 const OFFICE_ROSTER: readonly OfficeMember[] = [
@@ -181,7 +181,7 @@ const COPY = {
   },
 } as const
 
-type ActivityCopy = typeof COPY[AppLocale]
+type ActivityCopy = typeof COPY.en
 
 const HINT_SURFACE_PRIORITY: Readonly<Record<string, number>> = {
   phone: 0,
@@ -323,7 +323,7 @@ export function createCaseChannelActivityMessages(
   locale: AppLocale,
   formatTimestamp: (occurredAtMs: number) => string,
 ): readonly InboxMessageViewModel[] {
-  const copy = COPY[locale]
+  const copy: ActivityCopy = locale === 'tr' ? COPY.tr : COPY.en
   const detectiveName = profileDisplayName.trim() || copy.detective
   const orderedActivity = [...(runtime.activity ?? [])]
     .map((activity, index) => ({ activity, index }))
@@ -357,7 +357,7 @@ export function createCaseChannelActivityMessages(
       {
         id: `${idBase}:office`,
         author: coworker.name,
-        roleLabel: coworker.role[locale],
+        roleLabel: locale === 'tr' ? coworker.role.tr : coworker.role.en,
         avatarLabel: coworker.avatarLabel,
         body: officeComment(summary.commentKind, copy, seed),
         timestampLabel,
@@ -374,7 +374,7 @@ export function createCaseChannelActivityMessages(
     ? [{
         id: `case-hint-${stableHash(hintSeed).toString(36)}`,
         author: hintMember.name,
-        roleLabel: hintMember.role[locale],
+        roleLabel: locale === 'tr' ? hintMember.role.tr : hintMember.role.en,
         avatarLabel: hintMember.avatarLabel,
         body: stablePick(copy.hints, `${hintSeed}:copy`)(hintLabel),
         timestampLabel: formatTimestamp(runtime.clocks.caseTimeMs),
