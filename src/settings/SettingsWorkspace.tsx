@@ -279,7 +279,7 @@ const COPY_BASE = {
   },
 } as const
 
-const COPY: Readonly<Record<SettingsLocale, typeof COPY_BASE.en>> = {
+const COPY: Readonly<Record<SettingsLocale, { [K in keyof typeof COPY_BASE.en]: string }>> = {
   ...COPY_BASE,
   ru: {
     ...COPY_BASE.en,
