@@ -112,7 +112,7 @@ export interface SettingsWorkspaceProps {
 
 type SettingsSection = 'profile' | 'language' | 'cases' | 'storage'
 
-const COPY = {
+const COPY_BASE = {
   tr: {
     title: 'Ayarlar',
     subtitle: 'Dedektif çalışma alanını ve vaka kütüphaneni yönet.',
@@ -278,6 +278,44 @@ const COPY = {
     navigation: 'Settings sections',
   },
 } as const
+
+const COPY: Readonly<Record<SettingsLocale, typeof COPY_BASE.en>> = {
+  ...COPY_BASE,
+  ru: {
+    ...COPY_BASE.en,
+    title: 'Настройки', subtitle: 'Управление рабочим пространством и библиотекой дел.',
+    profile: 'Профиль', profileDescription: 'Прогресс и расположение окон этого профиля хранятся отдельно.',
+    activeProfile: 'Активный профиль', switchProfile: 'Сменить профиль', rename: 'Переименовать', delete: 'Удалить профиль',
+    deleteWarning: 'Профиль и расположение окон будут удалены из этого браузера. Дела и серверные сохранения не затрагиваются.',
+    deleteConfirm: 'Удалить', cancel: 'Отмена', saveName: 'Сохранить имя', createProfile: 'Создать профиль',
+    profileName: 'Имя профиля', nameRequired: 'Введите имя профиля.', profileLanguage: 'Начальный язык', create: 'Создать профиль',
+    onlyProfile: 'Должен остаться хотя бы один профиль.', language: 'Язык',
+    languageDescription: 'Язык интерфейса и язык материалов дела настраиваются отдельно.',
+    interfaceLanguage: 'Язык интерфейса', interfaceLanguageHelp: 'Меню, настройки и системные сообщения будут отображаться на этом языке.',
+    turkish: 'Турецкий', english: 'Английский', caseLanguage: 'Язык активного дела',
+    caseLanguageHelp: 'Смена языка не сбрасывает прогресс и время расследования.', noActiveCase: 'Нет активного дела.',
+    cases: 'Библиотека дел', casesDescription: 'Открывайте установленные дела или добавляйте новые из проверенных источников.',
+    installedCases: 'Установленные дела', casesCount: 'дел', openCase: 'Открыть дело', currentCase: 'Активное дело',
+    importCase: 'Добавить дело', github: 'Папка GitHub', yaml: 'Прямая ссылка YAML',
+    githubHelp: 'Ссылка на репозиторий или папку с case.yml, assets, i18n и tests.',
+    yamlHelp: 'Прямая HTTPS-ссылка на файл case.yml без дополнительных ресурсов.', sourceUrl: 'Ссылка на дело',
+    githubPlaceholder: 'https://github.com/user/repository/tree/main/cases/example', yamlPlaceholder: 'https://example.com/case.yml',
+    importAction: 'Проверить и добавить', invalidHttps: 'Укажите корректную безопасную HTTPS-ссылку.',
+    invalidGithub: 'Для импорта GitHub используйте ссылку github.com.',
+    importFailed: 'Не удалось добавить дело. Проверьте ссылку и повторите попытку.', technicalDetails: 'Технические подробности',
+    importSuccess: 'Дело добавлено в библиотеку.', connecting: 'Поиск дела', downloading: 'Загрузка файлов',
+    checking: 'Проверка совместимости', installing: 'Добавление в библиотеку', storage: 'Хранилище',
+    storageDescription: 'Проверяйте состояние сохранения и перезапускайте только активное дело.',
+    saveStatus: 'Автосохранение', deadline: 'Ближайший срок', installedContent: 'Установленные материалы',
+    profileData: 'Данные профиля', profileDataHelp: 'Сохранения дел, расположение окон и связи на доске принадлежат этому профилю.',
+    restartCase: 'Начать активное дело заново', restartHelp: 'Наблюдения, звонки, прошедшее время и расположение окон этого дела будут удалены.',
+    restartQuestion: 'Начать это дело заново?', restartConfirm: 'Удалить и начать заново', noRestart: 'Нет активного дела для перезапуска.',
+    saved: 'Сохранено', saving: 'Сохранение', saveError: 'Ошибка сохранения', idle: 'Готово', notStarted: 'Не начато',
+    active: 'Расследование ведётся', ended: 'Дело завершено', verified: 'Проверено', compatible: 'Совместимо',
+    unverified: 'Нет тестов автора', failed: 'Требуется проверка', builtIn: 'Встроено в КРП', githubSource: 'GitHub',
+    yamlSource: 'Ссылка YAML', minutesLeft: 'мин. осталось', expired: 'Время истекло', navigation: 'Разделы настроек',
+  },
+}
 
 const SECTIONS: readonly { id: SettingsSection; icon: string }[] = [
   { id: 'profile', icon: userIcon },
@@ -605,6 +643,7 @@ export function SettingsWorkspace({
                     <select value={newProfileLocale} onChange={(event) => setNewProfileLocale(event.currentTarget.value as SettingsLocale)}>
                       <option value="tr">{labels.turkish}</option>
                       <option value="en">{labels.english}</option>
+                      <option value="ru">Русский</option>
                     </select>
                   </label>
                   <button type="submit" className="settings-primary-action" disabled={busy}>{labels.create}</button>
@@ -624,7 +663,7 @@ export function SettingsWorkspace({
               </div>
               <fieldset className="settings-language-options">
                 <legend className="settings-sr-only">{labels.interfaceLanguage}</legend>
-                {(['tr', 'en'] as const).map((candidate) => (
+                {(['tr', 'en', 'ru'] as const).map((candidate) => (
                   <label key={candidate} className={locale === candidate ? 'is-selected' : undefined}>
                     <input
                       type="radio"
@@ -634,8 +673,8 @@ export function SettingsWorkspace({
                       disabled={busy}
                       onChange={() => onLanguageChange(candidate)}
                     />
-                    <span aria-hidden="true">{candidate === 'tr' ? 'TR' : 'EN'}</span>
-                    <strong>{candidate === 'tr' ? labels.turkish : labels.english}</strong>
+                    <span aria-hidden="true">{candidate.toUpperCase()}</span>
+                    <strong>{candidate === 'tr' ? labels.turkish : candidate === 'ru' ? 'Русский' : labels.english}</strong>
                     <i aria-hidden="true" />
                   </label>
                 ))}
