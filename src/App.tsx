@@ -9,6 +9,7 @@ import {
 } from 'react'
 
 import casebookIcon from 'lucide-static/icons/notebook-pen.svg'
+import krpStampIcon from './assets/krp-stamp.svg'
 import caseBoardIcon from 'lucide-static/icons/network.svg'
 import evidenceIcon from 'lucide-static/icons/file-search.svg'
 import filesIcon from 'lucide-static/icons/folder-open.svg'
@@ -1992,15 +1993,15 @@ function CaseDesktop({
           apps={apps}
           desktopItems={desktopItems}
           onOpenDesktopItem={openDesktopItem}
-          brand="opencase"
+          brand="КРП"
           subtitle={manifest.case.title}
           ariaLabel={copy.desktopAria(manifest.case.title)}
           backgroundImage={opencaseWallpaper}
           mobileBackgroundImage={opencasePhoneWallpaper}
           mobileClockLabel={phoneModel.clockLabel}
           mobileInitialView="home"
-          brandIcon={{ type: 'image', src: casebookIcon }}
-          startLabel="opencase"
+          brandIcon={{ type: 'image', src: krpStampIcon }}
+          startLabel="КРП"
           locale={uiLocale}
           layoutPersistence={layoutPersistence}
           focusRequest={focusRequest}
@@ -2225,7 +2226,7 @@ function OpeningDesktop({
   return (
     <DesktopShell
       apps={apps}
-      brand="opencase"
+      brand="КРП"
       subtitle={copy.newCaseCall}
       ariaLabel={copy.incomingCallAria(manifest.case.title)}
       backgroundImage={opencaseWallpaper}
@@ -2233,7 +2234,7 @@ function OpeningDesktop({
       mobileClockLabel={model.clockLabel}
       mobileInitialView="active-app"
       brandIcon={{ type: 'image', src: phoneIcon }}
-      startLabel="opencase"
+      startLabel="КРП"
       locale={uiLocale}
       settingsSlot={(
         renderSettings({
@@ -2259,7 +2260,7 @@ function BootScreen({ error }: { readonly error?: boolean }) {
         <img src={casebookIcon} alt="" />
         <span aria-hidden="true" />
       </div>
-      <p>opencase</p>
+      <p>КРП</p>
       <h1>{error ? copy.bootFailed : copy.bootPreparing}</h1>
       {error ? (
         <p className="case-boot__detail">
