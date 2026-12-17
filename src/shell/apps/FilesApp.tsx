@@ -64,7 +64,7 @@ export interface FilesLabels {
   readonly assetKinds: Readonly<Record<AuthorizedAssetViewModel['kind'], string>>
 }
 
-const LABELS_BASE = {
+const LABELS_BASE: Readonly<Record<'tr' | 'en', FilesLabels>> = {
   tr: {
     title: 'Finder', eyebrow: 'Vaka arşivi', files: 'Kanıtlar', noFiles: 'Bu klasörde henüz kanıt yok.',
     noSearchResults: 'Aramanızla eşleşen bir dosya yok.', selectFile: 'Önizlemek için bir dosya seçin.',
